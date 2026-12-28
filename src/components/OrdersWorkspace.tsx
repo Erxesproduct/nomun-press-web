@@ -534,15 +534,15 @@ function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket"
                               : "border-rule bg-paper-warm/35 hover:border-ink/40"
                           }`}
                         >
-                          <div className="relative w-16 h-16 bg-paper-warm shrink-0 overflow-hidden">
-                            <Image
-                              src={svc.image}
-                              alt={localize(svc.title)}
-                              fill
-                              sizes="64px"
-                              className="object-cover"
-                            />
-                          </div>
+                        <div className="relative w-16 h-16 bg-[#F6F3EC] shrink-0 overflow-hidden">
+                          <Image
+                            src={svc.image}
+                            alt={localize(svc.title)}
+                            fill
+                            sizes="64px"
+                            className="object-contain p-1"
+                          />
+                        </div>
                           <div className="flex-1 min-w-0">
                             <p className="font-serif text-base font-medium text-ink truncate">
                               {localize(svc.title)}
@@ -636,13 +636,13 @@ function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket"
                           key={item.id}
                           className="border border-vermilion/25 bg-white p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start shadow-sm"
                         >
-                          <div className="relative w-full sm:w-28 aspect-[4/3] sm:aspect-square bg-paper-warm shrink-0 overflow-hidden">
+                          <div className="relative w-full sm:w-28 aspect-square bg-[#F6F3EC] shrink-0 overflow-hidden">
                             <Image
                               src={item.image}
                               alt={localize(item.title)}
                               fill
                               sizes="120px"
-                              className="object-cover"
+                              className="object-contain p-1.5"
                             />
                           </div>
 

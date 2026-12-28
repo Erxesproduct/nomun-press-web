@@ -34,13 +34,13 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-6">
             <div className="crop-frame p-3 border border-rule bg-paper-warm">
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-[3/2] overflow-hidden bg-white">
                 <Image
                   src="/images/fb/cover.jpg"
                   alt="NOMUN PRESS — Номун принт хэвлэлийн төв"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
             </div>

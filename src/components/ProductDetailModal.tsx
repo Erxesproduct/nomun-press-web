@@ -126,7 +126,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                     alt={localize(product.title)}
                     fill
                     sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover"
+                    className="object-contain p-4 bg-[#F6F3EC]"
                   />
                   {product.code && (
                     <span className="absolute top-4 left-4 bg-white/95 px-3 py-1 font-mono text-xs font-semibold text-ink shadow-sm">

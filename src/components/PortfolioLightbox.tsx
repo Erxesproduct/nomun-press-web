@@ -78,13 +78,13 @@ export function PortfolioLightbox({
             </button>
 
             {/* Image Side */}
-            <div className="relative lg:col-span-7 bg-paper-warm min-h-[280px] sm:min-h-[400px] lg:min-h-[540px]">
+            <div className="relative lg:col-span-7 bg-[#F6F3EC] min-h-[300px] sm:min-h-[420px] lg:min-h-[540px]">
               <Image
                 src={activeItem.image}
                 alt={localize(activeItem.title)}
                 fill
                 sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover"
+                className="object-contain p-4"
                 priority
               />
 

@@ -558,7 +558,7 @@ export default function ServicesPage() {
                           alt={localize(service.title)}
                           fill
                           sizes="(max-width: 1024px) 100vw, 42vw"
-                          className="object-cover"
+                          className="object-contain p-3 bg-[#F6F3EC]"
                         />
                         <span className="absolute top-4 left-4 bg-white/95 px-3 py-1 font-mono text-xs font-medium text-ink">
                           {service.code}

@@ -98,13 +98,7 @@ export default function PortfolioPage() {
                     onClick={() => setLightboxIndex(idx)}
                     className="w-full text-left cursor-pointer"
                   >
-                    <div
-                      className={`relative overflow-hidden bg-paper-warm ${
-                        idx === 0 && activeCategory === "all"
-                          ? "aspect-[16/9] sm:aspect-[21/10]"
-                          : "aspect-[16/11]"
-                      }`}
-                    >
+                    <div className="relative overflow-hidden bg-[#F6F3EC] aspect-[4/3]">
                       <Image
                         src={item.image}
                         alt={localize(item.title)}
@@ -114,7 +108,7 @@ export default function PortfolioPage() {
                             ? "100vw"
                             : "(max-width: 768px) 100vw, 50vw"
                         }
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                       <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/25 transition-colors duration-300 flex items-center justify-center">
                         <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-2 bg-paper text-ink px-4 py-2 text-xs font-medium tracking-[0.06em]">

@@ -109,7 +109,7 @@ export default function ProductsPage() {
                       onClick={() => {
                         if (!isPlaying) setSelectedProduct(product);
                       }}
-                      className={`relative aspect-[4/3] overflow-hidden bg-paper-warm ${
+                      className={`relative aspect-square overflow-hidden bg-[#F6F3EC] ${
                         !isPlaying ? "cursor-pointer" : ""
                       }`}
                     >
@@ -139,7 +139,7 @@ export default function ProductsPage() {
                             alt={localize(product.title)}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                           />
                           <span className="absolute top-3 left-3 bg-paper/92 px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
                             {product.code}

@@ -103,14 +103,14 @@ export default function HomePage() {
               className="lg:col-span-6"
             >
               <div className="crop-frame bg-white p-2.5 sm:p-3.5 border border-rule shadow-[0_24px_60px_rgba(17,18,21,0.12)]">
-                <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden bg-ink">
+                <div className="relative aspect-[3/2] w-full overflow-hidden bg-white">
                   <Image
                     src="/images/fb/cover.jpg"
                     alt="NOMUN PRESS — Номун принт хэвлэлийн төв"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-contain"
                   />
                   {/* Subtle editorial registration caption overlay */}
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-ink/80 backdrop-blur-sm text-paper px-3.5 py-2 text-[11px] font-mono tracking-[0.12em]">
@@ -180,13 +180,13 @@ export default function HomePage() {
                   onClick={() => setSelectedProduct(service)}
                   className="group h-full flex flex-col border border-rule bg-white shadow-[0_6px_24px_rgba(17,18,21,0.04)] hover:border-ink/40 hover:shadow-[0_14px_34px_rgba(17,18,21,0.09)] transition-all duration-300 cursor-pointer"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-paper-warm">
+                  <div className="relative aspect-square overflow-hidden bg-[#F6F3EC]">
                     <Image
                       src={service.image}
                       alt={localize(service.title)}
                       fill
                       sizes="(max-width: 768px) 85vw, 380px"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                     <span className="absolute top-3 left-3 bg-white/95 px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
                       {service.code}
@@ -246,13 +246,13 @@ export default function HomePage() {
                 </h2>
               </div>
               <div className="lg:col-span-5">
-                <div className="relative aspect-[16/9] overflow-hidden border border-paper/15">
+                <div className="relative aspect-[3/2] overflow-hidden border border-paper/15 bg-white">
                   <Image
                     src="/images/fb/cover.jpg"
                     alt="NOMUN PRESS — Номун принт хэвлэлийн төв"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
               </div>
@@ -314,13 +314,13 @@ export default function HomePage() {
                   onClick={() => setLightboxIndex(index)}
                   className="group w-full h-full flex flex-col text-left bg-white border border-rule shadow-[0_6px_24px_rgba(17,18,21,0.04)] overflow-hidden hover:border-ink/40 hover:shadow-[0_14px_34px_rgba(17,18,21,0.09)] transition-all cursor-pointer"
                 >
-                  <div className="relative aspect-[16/11] w-full overflow-hidden bg-paper-warm">
+                  <div className="relative aspect-square w-full overflow-hidden bg-[#F6F3EC]">
                     <Image
                       src={item.image}
                       alt={localize(item.title)}
                       fill
                       sizes="(max-width: 768px) 85vw, 410px"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/25 transition-colors duration-300 flex items-center justify-center">
                       <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-2 bg-white text-ink px-4 py-2 text-xs font-medium tracking-[0.06em]">
