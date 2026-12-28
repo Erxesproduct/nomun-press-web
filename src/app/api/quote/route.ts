@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 
@@ -113,7 +114,10 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      const uploadsDir = path.join(process.cwd(), "uploads");
+      const baseDir = process.env.VERCEL
+        ? path.join(os.tmpdir(), "nomun-press")
+        : process.cwd();
+      const uploadsDir = path.join(baseDir, "uploads");
       await mkdir(uploadsDir, { recursive: true });
 
       const storedName = `${referenceId}-${sanitizeFileName(fileEntry.name)}`;
@@ -144,8 +148,11 @@ export async function POST(request: NextRequest) {
       attachment,
     };
 
-    // Persist locally to data/quotes.json
-    const dataDir = path.join(process.cwd(), "data");
+    // Persist locally to data/quotes.json (or /tmp on Vercel serverless)
+    const storageRoot = process.env.VERCEL
+      ? path.join(os.tmpdir(), "nomun-press")
+      : process.cwd();
+    const dataDir = path.join(storageRoot, "data");
     const dbPath = path.join(dataDir, "quotes.json");
     await mkdir(dataDir, { recursive: true });
 

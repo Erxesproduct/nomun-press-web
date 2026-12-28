@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
 export const runtime = "nodejs";
@@ -37,7 +38,10 @@ export async function POST(request: NextRequest) {
       message,
     };
 
-    const dataDir = path.join(process.cwd(), "data");
+    const storageRoot = process.env.VERCEL
+      ? path.join(os.tmpdir(), "nomun-press")
+      : process.cwd();
+    const dataDir = path.join(storageRoot, "data");
     const dbPath = path.join(dataDir, "messages.json");
     await mkdir(dataDir, { recursive: true });
 
