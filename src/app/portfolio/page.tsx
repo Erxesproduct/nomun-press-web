@@ -12,6 +12,7 @@ import {
 } from "@/data/portfolio";
 import { Reveal } from "@/components/Reveal";
 import { PortfolioLightbox } from "@/components/PortfolioLightbox";
+import { VideoShowcaseSection } from "@/components/VideoShowcaseSection";
 
 export default function PortfolioPage() {
   const { t, localize } = useLanguage();
@@ -144,6 +145,9 @@ export default function PortfolioPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Production Videos & Reels */}
+      <VideoShowcaseSection />
 
       <PortfolioLightbox
         items={filteredItems}

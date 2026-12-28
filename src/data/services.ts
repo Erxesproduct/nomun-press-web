@@ -28,8 +28,8 @@ export const services: PrintService[] = [
   {
     id: "business-cards",
     code: "01",
-    confirmed: false,
-    image: "/images/luxury-cards.jpg",
+    confirmed: true,
+    image: "/images/real/work-03.jpg",
     title: {
       en: "Business Cards",
       mn: "Нэрийн хуудас",
@@ -39,8 +39,8 @@ export const services: PrintService[] = [
       mn: "Хөвөн цаас, торгон өнгөлгөө, алтан даралттай тансаг зэрэглэлийн нэрийн хуудас.",
     },
     description: {
-      en: "Precision-cut business cards on heavyweight archival stocks (350–600gsm). Available with hot-foil stamping, blind debossing, raised spot UV, and painted edges.",
-      mn: "350–600 г/м² зузаантай дээд зэрэглэлийн цаасан дээр алтлаг болон мөнгөлөг даралт, товгор хэвлэл, хэсэгчилсэн лак зэрэг тансаг өнгөлгөөтэйгээр хэвлэнэ.",
+      en: "Complete graphic design and precision printing for corporate business cards. Orders of 200+ cards include a complimentary desktop business card holder.",
+      mn: "Нэрийн хуудасны эх бэлтгэл болон хэвлэлийн цогц үйлчилгээ. 200 ширхэгээс дээш захиалга бүрт ширээний business card holder бэлэглэнэ.",
     },
     specs: {
       paper: { en: "350–600gsm Cotton / Silk", mn: "350–600г Хөвөн / Матт" },
@@ -63,8 +63,8 @@ export const services: PrintService[] = [
   {
     id: "flyers-brochures",
     code: "02",
-    confirmed: false,
-    image: "/images/brochures-catalogues.jpg",
+    confirmed: true,
+    image: "/images/real/work-12.jpg",
     title: {
       en: "Flyers & Brochures",
       mn: "Тараах материал ба Брошюр",
@@ -98,8 +98,8 @@ export const services: PrintService[] = [
   {
     id: "posters-banners",
     code: "03",
-    confirmed: false,
-    image: "/images/hero-press.jpg",
+    confirmed: true,
+    image: "/images/real/work-13.jpg",
     title: {
       en: "Posters & Banners",
       mn: "Зурагт хуудас ба Хуулга",
@@ -133,7 +133,7 @@ export const services: PrintService[] = [
   {
     id: "books-magazines",
     code: "04",
-    confirmed: false,
+    confirmed: true,
     image: "/images/books-magazines.jpg",
     title: {
       en: "Books & Magazines",
@@ -168,8 +168,8 @@ export const services: PrintService[] = [
   {
     id: "catalogues",
     code: "05",
-    confirmed: false,
-    image: "/images/brochures-catalogues.jpg",
+    confirmed: true,
+    image: "/images/real/work-12.jpg",
     title: {
       en: "Catalogues",
       mn: "Каталоги ба Танилцуулга",
@@ -203,7 +203,7 @@ export const services: PrintService[] = [
   {
     id: "stickers-labels",
     code: "06",
-    confirmed: false,
+    confirmed: true,
     image: "/images/packaging-boxes.jpg",
     title: {
       en: "Stickers & Labels",
@@ -238,7 +238,7 @@ export const services: PrintService[] = [
   {
     id: "packaging-boxes",
     code: "07",
-    confirmed: false,
+    confirmed: true,
     image: "/images/packaging-boxes.jpg",
     title: {
       en: "Packaging & Boxes",
@@ -273,7 +273,7 @@ export const services: PrintService[] = [
   {
     id: "calendars",
     code: "08",
-    confirmed: false,
+    confirmed: true,
     image: "/images/books-magazines.jpg",
     title: {
       en: "Calendars",
@@ -308,19 +308,19 @@ export const services: PrintService[] = [
   {
     id: "corporate-stationery",
     code: "09",
-    confirmed: false,
-    image: "/images/luxury-cards.jpg",
+    confirmed: true,
+    image: "/images/real/work-07.jpg",
     title: {
-      en: "Corporate Stationery",
-      mn: "Албан хэрэгцээний хэвлэл",
+      en: "Corporate Stationery, ID Cards & Lanyards",
+      mn: "Албан хэрэгцээ, Үнэмлэх ба Мандатын оосор",
     },
     shortDesc: {
-      en: "Cohesive letterheads, envelopes, presentation folders, and branded notebooks.",
-      mn: "Албан бланк, дугтуй, бичиг баримтын хавтас, байгууллагын тэмдэглэлийн дэвтэр.",
+      en: "Letterheads, envelopes, pocket folders, ID cards, event tickets, and custom printed lanyards.",
+      mn: "Бланк дугтуй, карматай хавтас, үнэмлэх карт, тасалбар болон мандатын оосор хэвлэл.",
     },
     description: {
-      en: "Maintain impeccable brand consistency across every client touchpoint with color-matched letterheads, die-cut pocket folders, envelopes, and executive notebooks.",
-      mn: "Харилцагч бүртэй үүсгэх анхны сэтгэгдлийг төгс байлгах өнгөний нэгдмэл стандарттай албан бланк, дугтуй, халаастай хавтас, тэмдэглэлийн дэвтэр.",
+      en: "Complete corporate identity printing: color-matched letterheads, envelopes, pocket presentation folders, diplomas, staff ID cards, and full-color sublimation lanyards.",
+      mn: "Байгууллагын албан бланк, дугтуй, карматай хавтас, диплом, ажлын үнэмлэх карт болон мандатын оосорны эх бэлтгэл, хэвлэлийн үйлчилгээ.",
     },
     specs: {
       paper: { en: "100–350gsm Uncoated / Fine", mn: "100–350г Офсет / Тусгай цаас" },
@@ -343,8 +343,8 @@ export const services: PrintService[] = [
   {
     id: "custom-printing",
     code: "10",
-    confirmed: false,
-    image: "/images/craft-process.jpg",
+    confirmed: true,
+    image: "/images/real/reel-02.jpg",
     title: {
       en: "Custom Printing Solutions",
       mn: "Захиалгат тусгай хэвлэл",

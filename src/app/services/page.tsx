@@ -3,14 +3,13 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Info } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { services } from "@/data/services";
 import { Reveal } from "@/components/Reveal";
 
 export default function ServicesPage() {
   const { locale, t, localize } = useLanguage();
-  const hasPlaceholders = services.some((s) => !s.confirmed);
 
   return (
     <div className="bg-paper text-ink">
@@ -28,17 +27,50 @@ export default function ServicesPage() {
               {t.servicesPage.subtitle}
             </p>
 
-            {hasPlaceholders && (
-              <div className="mt-8 flex items-start gap-3 border border-brass/50 bg-paper-warm/80 px-5 py-4 max-w-3xl">
-                <Info className="w-4 h-4 text-brass shrink-0 mt-0.5" />
-                <div className="text-xs sm:text-sm text-ink-soft leading-relaxed">
-                  <span className="font-semibold text-ink">
-                    {t.servicesPage.placeholderNoticeTitle}:{" "}
-                  </span>
-                  {t.servicesPage.placeholderNoticeText}
-                </div>
+            {/* Official 20+ Verified Product Index from NOMUN PRESS */}
+            <div className="mt-10 border border-rule bg-paper p-6 sm:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-rule">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-vermilion">
+                  {locale === "en"
+                    ? "All Printing Solutions Under One Roof"
+                    : "Хэвлэлийн шийдэл бүр нэг дор"}
+                </p>
+                <span className="font-mono text-[11px] text-ink-muted">
+                  {locale === "en"
+                    ? "Graphic Design · Signage · Printing"
+                    : "Эх бэлтгэл · Хаяг реклам · Хэвлэл"}
+                </span>
               </div>
-            )}
+              <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-2.5 text-sm text-ink-soft">
+                {[
+                  { en: "Books & Booklets", mn: "Ном товхимол" },
+                  { en: "Invitations", mn: "Урилга" },
+                  { en: "Flyers & Leaflets", mn: "Тараах материал" },
+                  { en: "Business Cards", mn: "Нэрийн хуудас" },
+                  { en: "Company Profiles", mn: "Танилцуулга" },
+                  { en: "Magazines", mn: "Сэтгүүл" },
+                  { en: "Annual Reports", mn: "Тайлан" },
+                  { en: "Pocket Folders", mn: "Карматай хавтас" },
+                  { en: "Letterheads & Envelopes", mn: "Бланк, дугтуй" },
+                  { en: "Packaging Boxes", mn: "Хайрцаг" },
+                  { en: "Wall & Desk Calendars", mn: "Ханын ба ширээний хуанли" },
+                  { en: "Greeting Cards", mn: "Мэндчилгээ" },
+                  { en: "Catalogues", mn: "Каталоги" },
+                  { en: "Posters & X-Stands", mn: "Зурагт хуудас, босоо стенд" },
+                  { en: "Paper Shopping Bags", mn: "Цаасан тор" },
+                  { en: "Forms, Stickers & Labels", mn: "Маягт, шошго" },
+                  { en: "Event Tickets", mn: "Тасалбар" },
+                  { en: "ID Cards & Lanyards", mn: "Үнэмлэх, карт, оосор" },
+                  { en: "Diplomas & Montage", mn: "Диплом, монтаж" },
+                  { en: "Photobooks & Albums", mn: "Photobook, албум" },
+                ].map((item) => (
+                  <div key={item.en} className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-vermilion shrink-0" />
+                    <span>{item[locale]}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>

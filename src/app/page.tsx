@@ -11,6 +11,7 @@ import { portfolioItems } from "@/data/portfolio";
 import { siteConfig } from "@/data/siteConfig";
 import { Reveal } from "@/components/Reveal";
 import { PortfolioLightbox } from "@/components/PortfolioLightbox";
+import { VideoShowcaseSection } from "@/components/VideoShowcaseSection";
 import { FacebookFeedSection } from "@/components/FacebookFeedSection";
 
 export default function HomePage() {
@@ -361,6 +362,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ==================== PRODUCTION VIDEOS / REELS ==================== */}
+      <VideoShowcaseSection />
 
       {/* ==================== LIVE FACEBOOK FEED ==================== */}
       <FacebookFeedSection />

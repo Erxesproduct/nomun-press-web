@@ -11,13 +11,13 @@ export function BrandLogo({
   showSubtitle = false,
   subtitle = "PRINTING & PUBLISHING",
 }: BrandLogoProps) {
-  const primaryFill = variant === "dark" ? "#141413" : "#FAF8F4";
   const mutedColor = variant === "dark" ? "text-ink-muted" : "text-paper/60";
   const textColor = variant === "dark" ? "text-ink" : "text-paper";
+  const markColor = variant === "dark" ? "#1B56E8" : "#FFFFFF";
 
   return (
     <div className="inline-flex items-center gap-3 select-none">
-      {/* Custom geometric folded-sheet & registration mark emblem */}
+      {/* Authentic NOMUN PRESS folded-ribbon 'N' emblem */}
       <svg
         width="36"
         height="36"
@@ -27,21 +27,10 @@ export function BrandLogo({
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect
-          x="1.5"
-          y="1.5"
-          width="33"
-          height="33"
-          stroke={primaryFill}
-          strokeWidth="1.5"
-        />
-        {/* Stylized architectural 'N' formed by folded paper planes */}
         <path
-          d="M9.5 26V10H12.4L22.6 22.2V10H25.5V26H22.6L12.4 13.8V26H9.5Z"
-          fill={primaryFill}
+          d="M6 27.5V10.5C6 8.2 7.8 6.5 10.1 6.5C11.4 6.5 12.6 7.1 13.4 8.2L22.5 19.6V8.5L29.5 15.5V27.5C29.5 29.8 27.7 31.5 25.4 31.5C24.1 31.5 22.9 30.9 22.1 29.8L13 18.4V29.5L6 27.5Z"
+          fill={markColor}
         />
-        {/* Vermilion registration stamp dot */}
-        <circle cx="28.5" cy="7.5" r="2.2" fill="#C83E2B" />
       </svg>
 
       <div className="flex flex-col leading-none">
