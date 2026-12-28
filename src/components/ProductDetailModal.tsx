@@ -2,21 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  X,
-  Check,
-  Play,
-  ShoppingBag,
-  SlidersHorizontal,
-  ArrowRight,
-  Phone,
-} from "lucide-react";
+import { X, Check, Play, Phone, MessageCircle, Mail, Ruler } from "lucide-react";
 import { PrintService } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
-import { useOrderCart } from "@/context/OrderCartContext";
 
 interface ProductDetailModalProps {
   product: PrintService | null;
@@ -25,26 +15,11 @@ interface ProductDetailModalProps {
 
 export function ProductDetailModal({ product, onClose }: ProductDetailModalProps) {
   const { locale, localize } = useLanguage();
-  const { addItem } = useOrderCart();
-
   const [showVideo, setShowVideo] = useState(false);
-  const [quantity, setQuantity] = useState("100");
-  const [size, setSize] = useState("");
-  const [note, setNote] = useState("");
-  const [added, setAdded] = useState(false);
 
   useEffect(() => {
     if (!product) return;
     setShowVideo(false);
-    setAdded(false);
-    const defaultQty = product.specs.minQty.replace(/\D/g, "") || "100";
-    setQuantity(defaultQty);
-    setSize("");
-    setNote("");
-  }, [product]);
-
-  useEffect(() => {
-    if (!product) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -55,21 +30,6 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
       window.removeEventListener("keydown", onKey);
     };
   }, [product, onClose]);
-
-  const handleAddToOrder = () => {
-    if (!product) return;
-    addItem({
-      productId: product.id,
-      title: product.title,
-      image: product.image,
-      quantity: quantity.trim() || "100",
-      size: size.trim() || (locale === "en" ? "Standard" : "Стандарт"),
-      paper: product.specs.paper,
-      finish: product.specs.finish,
-      note: note.trim(),
-    });
-    setAdded(true);
-  };
 
   return (
     <AnimatePresence>
@@ -149,11 +109,11 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               )}
             </div>
 
-            {/* Right Info + Order Panel */}
+            {/* Right Core Info + Contact Panel */}
             <div className="flex-1 p-6 sm:p-8 overflow-y-auto space-y-5">
               <div className="pr-8 space-y-2">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-vermilion">
-                  {locale === "en" ? "Product Details" : "Бүтээгдэхүүний мэдээлэл"}
+                  {locale === "en" ? "Core Information" : "Үндсэн мэдээлэл"}
                 </p>
                 <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink leading-tight">
                   {localize(product.title)}
@@ -163,7 +123,20 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 </p>
               </div>
 
-              {/* Specs Grid */}
+              {/* Standard Size Highlight */}
+              <div className="bg-paper-warm/75 border border-rule p-4 flex items-start gap-3">
+                <Ruler className="w-5 h-5 text-vermilion shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                    {locale === "en" ? "Standard Size" : "Стандарт хэмжээ"}
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-ink">
+                    {localize(product.specs.standardSize)}
+                  </p>
+                </div>
+              </div>
+
+              {/* Core Specs Grid */}
               <dl className="grid grid-cols-3 gap-3 py-3.5 border-y border-rule text-xs">
                 <div>
                   <dt className="font-mono uppercase tracking-[0.12em] text-ink-muted text-[10px]">
@@ -195,106 +168,39 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 ))}
               </ul>
 
-              {/* Quick Order Inputs */}
-              <div className="bg-paper-warm/65 border border-rule p-4 space-y-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink">
-                  {locale === "en" ? "Quick Order Options" : "Захиалгын сонголт"}
+              {/* Contact Section (Order exclusively via Header Orders) */}
+              <div className="pt-3 border-t border-rule space-y-3">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-muted">
+                  {locale === "en" ? "Need Consultation? Contact Us" : "Зөвлөгөө авах бол холбогдоно уу"}
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-[11px] font-mono text-ink-muted mb-1">
-                      {locale === "en" ? "Quantity" : "Тоо ширхэг"}
-                    </label>
-                    <input
-                      type="text"
-                      value={quantity}
-                      onChange={(e) => {
-                        setQuantity(e.target.value);
-                        setAdded(false);
-                      }}
-                      placeholder="200"
-                      className="w-full border border-rule bg-white px-3 py-2 text-sm text-ink focus:border-ink"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-mono text-ink-muted mb-1">
-                      {locale === "en" ? "Size (optional)" : "Хэмжээ (заавал биш)"}
-                    </label>
-                    <input
-                      type="text"
-                      value={size}
-                      onChange={(e) => {
-                        setSize(e.target.value);
-                        setAdded(false);
-                      }}
-                      placeholder={locale === "en" ? "e.g. A4, 90×50mm" : "Жнь: A4, 90×50мм"}
-                      className="w-full border border-rule bg-white px-3 py-2 text-sm text-ink focus:border-ink"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-[11px] font-mono text-ink-muted mb-1">
-                    {locale === "en" ? "Note (optional)" : "Нэмэлт тайлбар (заавал биш)"}
-                  </label>
-                  <input
-                    type="text"
-                    value={note}
-                    onChange={(e) => {
-                      setNote(e.target.value);
-                      setAdded(false);
-                    }}
-                    placeholder={
-                      locale === "en"
-                        ? "Color, foil, deadline, design help..."
-                        : "Өнгө, фольга, хугацаа, эх бэлтгэл..."
-                    }
-                    className="w-full border border-rule bg-white px-3 py-2 text-sm text-ink focus:border-ink"
-                  />
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                {added ? (
-                  <Link
-                    href="/orders"
-                    onClick={onClose}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-3.5 text-sm font-medium transition-colors"
+                <div className="flex flex-wrap gap-2.5">
+                  {siteConfig.contact.phones.map((p) => (
+                    <a
+                      key={p.value}
+                      href={p.href}
+                      className="inline-flex items-center gap-2 bg-ink text-paper hover:bg-vermilion px-4 py-2.5 text-xs font-mono font-medium transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                      <span>{p.value}</span>
+                    </a>
+                  ))}
+                  <a
+                    href={siteConfig.social.messengerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-ink bg-white text-ink hover:bg-ink hover:text-paper px-4 py-2.5 text-xs font-medium transition-colors"
                   >
-                    <Check className="w-4 h-4" />
-                    <span>
-                      {locale === "en" ? "Added! View Orders" : "Нэмэгдлээ! Захиалга руу орох"}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleAddToOrder}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-ink hover:bg-vermilion text-paper px-5 py-3.5 text-sm font-medium transition-colors cursor-pointer"
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Messenger</span>
+                  </a>
+                  <a
+                    href={siteConfig.contact.email.href}
+                    className="inline-flex items-center gap-2 border border-rule bg-paper-warm text-ink hover:border-ink px-4 py-2.5 text-xs font-mono transition-colors"
                   >
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>{locale === "en" ? "Add to Order" : "Захиалгад нэмэх"}</span>
-                  </button>
-                )}
-
-                <Link
-                  href={`/orders?tab=custom&product=${product.id}`}
-                  onClick={onClose}
-                  className="inline-flex items-center justify-center gap-2 border border-ink bg-white text-ink hover:bg-ink hover:text-paper px-4 py-3.5 text-sm font-medium transition-colors"
-                >
-                  <SlidersHorizontal className="w-4 h-4" />
-                  <span>{locale === "en" ? "Custom Order" : "Тусгай захиалга"}</span>
-                </Link>
-
-                <a
-                  href={siteConfig.contact.phone.href}
-                  aria-label="Call NOMUN PRESS"
-                  title={siteConfig.contact.phone.value}
-                  className="inline-flex items-center justify-center border border-rule px-3.5 py-3.5 text-ink hover:border-ink hover:text-vermilion transition-colors"
-                >
-                  <Phone className="w-4 h-4" />
-                </a>
+                    <Mail className="w-3.5 h-3.5 text-vermilion" />
+                    <span>{siteConfig.contact.email.value}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>

@@ -202,8 +202,8 @@ export default function ProductsPage() {
                             }}
                             className="flex-1 inline-flex items-center justify-center gap-1.5 bg-ink text-paper px-4 py-2.5 text-xs font-medium tracking-[0.04em] hover:bg-vermilion transition-colors cursor-pointer"
                           >
-                            <ShoppingBag className="w-3.5 h-3.5" />
-                            <span>{locale === "en" ? "Details & Order" : "Дэлгэрэнгүй · Захиалах"}</span>
+                            <span>{locale === "en" ? "View Details & Size" : "Дэлгэрэнгүй · Хэмжээ"}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
                           </button>
                           <a
                             href={siteConfig.contact.phone.href}

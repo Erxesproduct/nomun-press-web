@@ -10,6 +10,7 @@ export interface PrintService {
   shortDesc: LocalizedText;
   description: LocalizedText;
   specs: {
+    standardSize: LocalizedText;
     paper: LocalizedText;
     finish: LocalizedText;
     minQty: string;
@@ -45,6 +46,7 @@ export const services: PrintService[] = [
       mn: "Нэрийн хуудас эх бэлтгэл болон хэвлэлийн цогц үйлчилгээ. Онлайнаар захиалах боломжтой бөгөөд 200 ширхэгээс дээш захиалга бүрт ширээний business card holder бэлэглэнэ.",
     },
     specs: {
+      standardSize: { en: "90 × 50 mm / 85 × 55 mm", mn: "90 × 50 мм / 85 × 55 мм" },
       paper: { en: "300–450gsm Matte / Foil Stock", mn: "300–450г Матт / Тусгай цаас" },
       finish: { en: "Matte Lamination, Foil, Spot UV", mn: "Матт бүрэлт, Алтан даралт, Лак" },
       minQty: "100+",
@@ -81,6 +83,7 @@ export const services: PrintService[] = [
       mn: "Байгууллагын ажилтны пластик үнэмлэх, гишүүнчлэлийн карт, хурлын мандат болон төмөр дэгээтэй өнгөт оосорны захиалгат хэвлэл.",
     },
     specs: {
+      standardSize: { en: "ID: 85.6 × 54 mm · Lanyard: 20 × 900 mm", mn: "Үнэмлэх: 85.6 × 54 мм · Оосор: 20 × 900 мм" },
       paper: { en: "PVC Card / 20mm Satin Lanyard", mn: "PVC пластик / 20мм торгон оосор" },
       finish: { en: "Double-Sided Sublimation + Clasp", mn: "Хоёр талын хэвлэл + Төмөр дэгээ" },
       minQty: "10+",
@@ -116,6 +119,7 @@ export const services: PrintService[] = [
       mn: "Худалдааны танхим, үзэсгэлэн, үйлчилгээний төвд зориулсан хөлтэй босоо стенд болон сурталчилгааны зурагт хуудасны эх бэлтгэл, өндөр нягтралтай хэвлэл.",
     },
     specs: {
+      standardSize: { en: "60 × 160 cm / 80 × 180 cm / A3–A0", mn: "60 × 160 см / 80 × 180 см / A3–A0" },
       paper: { en: "60×160 / 80×180cm Matte PVC", mn: "60×160 / 80×180см Матт хулдаас" },
       finish: { en: "Eyelets, Portable X-Stand / Roll-Up", mn: "Цоологч, Эвхэгддэг хөл / Ролл-ап" },
       minQty: "1+",
@@ -152,6 +156,7 @@ export const services: PrintService[] = [
       mn: "Үзэсгэлэн, бүтээгдэхүүний нээлт, маркетингийн кампанит ажилд зориулсан матт болон гялгар шохойтой цаасан дээрх өндөр чанарын брошур, тараах материал.",
     },
     specs: {
+      standardSize: { en: "A5 (148×210mm) / A4 (210×297mm) / DL", mn: "A5 (148×210мм) / A4 (210×297мм) / DL" },
       paper: { en: "130–250gsm Art Paper", mn: "130–250г Шохойтой цаас" },
       finish: { en: "Precision Creasing & Folding", mn: "Нарийн нугалаас ба Бүрэлт" },
       minQty: "100+",
@@ -188,6 +193,7 @@ export const services: PrintService[] = [
       mn: "Гэр бүлийн дурсамжийн фото ном, төгсөлтийн албум, байгууллагын тайлан, сэтгүүл болон хатуу, зөөлөн хавтастай номын иж бүрэн хэвлэл.",
     },
     specs: {
+      standardSize: { en: "A5 / B5 / A4 / 20 × 20 cm Photobook", mn: "A5 / B5 / A4 / 20 × 20 см Фото ном" },
       paper: { en: "100–200gsm Book / Photo Paper", mn: "100–200г Номын / Фото цаас" },
       finish: { en: "Hardcover, PUR Bind, Lay-Flat", mn: "Хатуу хавтас, PUR наалт" },
       minQty: "1+",
@@ -224,6 +230,7 @@ export const services: PrintService[] = [
       mn: "Концерт, шоу тоглолт, клуб, фестивал болон байгууллагын арга хэмжээнд зориулсан даавуун болон цаасан такс, дугаарлалттай тасалбар хэвлэл.",
     },
     specs: {
+      standardSize: { en: "Fabric: 15 × 350 mm · Paper: 19 × 250 mm", mn: "Даавуун: 15 × 350 мм · Цаасан: 19 × 250 мм" },
       paper: { en: "Satin Fabric / Tear-Proof Paper", mn: "Даавуун / Урагддаггүй цаасан такс" },
       finish: { en: "Security Lock / Adhesive / Numbering", mn: "Түгжээ / Наалт / Дугаарлалт" },
       minQty: "50+",
@@ -260,6 +267,7 @@ export const services: PrintService[] = [
       mn: "Стандарт банкны картын хэмжээтэй, хоёр талын өндөр нягтралтай хэвлэлтэй ажлын пластик үнэмлэх, хөнгөлөлт болон гишүүнчлэлийн карт.",
     },
     specs: {
+      standardSize: { en: "85.6 × 54 mm (Standard CR80)", mn: "85.6 × 54 мм (Стандарт CR80)" },
       paper: { en: "0.76mm Glossy / Matte PVC", mn: "0.76мм Гялгар / Матт PVC" },
       finish: { en: "Edge-to-Edge Print + Slot Punch", mn: "Хоёр талын хэвлэл + Оосорны нүх" },
       minQty: "10+",
@@ -296,6 +304,7 @@ export const services: PrintService[] = [
       mn: "Байгууллагын албан бланк, дугтуй, карматай хавтас, диплом, өргөмжлөл болон бүтээгдэхүүний каталогийн эх бэлтгэл, хэвлэлийн үйлчилгээ.",
     },
     specs: {
+      standardSize: { en: "A4 Letterhead / DL & C4 Envelope / A4 Folder", mn: "A4 Бланк / DL, C4 Дугтуй / A4 Хавтас" },
       paper: { en: "100–350gsm Uncoated / Coated", mn: "100–350г Офсет / Шохойтой цаас" },
       finish: { en: "Foil, Pocket Die-Cut, Lamination", mn: "Алтан даралт, Халаас зүсэлт, Бүрэлт" },
       minQty: "50+",
@@ -332,6 +341,7 @@ export const services: PrintService[] = [
       mn: "Шинэ жилийн ширээний болон ханын хуанли, байгууллагын цаасан тор, савлагааны хайрцаг болон бүтээгдэхүүний шошго, наалт хэвлэл.",
     },
     specs: {
+      standardSize: { en: "Desk: 210×150mm · Wall: A3 · Custom Boxes", mn: "Ширээний: 210×150мм · Ханын: A3 · Захиалгат" },
       paper: { en: "200–400gsm Board / Vinyl Sticker", mn: "200–400г Картон / Стикер" },
       finish: { en: "Wire-O, Die-Cut, Foil, Lamination", mn: "Пүрш, Хэв зүсэлт, Алтан даралт" },
       minQty: "100+",
@@ -367,6 +377,7 @@ export const services: PrintService[] = [
       mn: "Эх бэлтгэлээс эхлэн хэвлэлийн өмнөх баталгаажуулалт, тусгай захиалгат хэвлэл хүртэл мэргэжлийн баг хамтран ажиллана. Захиалгын утас: 8800-8419, 9455-5001.",
     },
     specs: {
+      standardSize: { en: "A5 / A4 / Custom Dimensions", mn: "A5 / A4 / Захиалгат хэмжээ" },
       paper: { en: "Full Range of Specialty Stocks", mn: "Тусгай болон Дизайнер цаас" },
       finish: { en: "Custom Engineered Finishing", mn: "Захиалгат тусгай өнгөлгөө" },
       minQty: "Flexible",

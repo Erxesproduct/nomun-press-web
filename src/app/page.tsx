@@ -161,7 +161,7 @@ export default function HomePage() {
               </div>
 
               <Link
-                href="/products"
+                href="/services"
                 className="inline-flex items-center gap-2 text-sm font-medium text-ink border-b border-ink pb-1 hover:text-vermilion hover:border-vermilion transition-colors self-start lg:self-end"
               >
                 <span>{t.home.viewAllServices}</span>
@@ -220,7 +220,7 @@ export default function HomePage() {
                         }}
                         className="inline-flex items-center gap-1 font-medium text-ink hover:text-vermilion transition-colors cursor-pointer"
                       >
-                        <span>{locale === "en" ? "Order" : "Захиалах"}</span>
+                        <span>{locale === "en" ? "Details" : "Дэлгэрэнгүй"}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
                     </div>

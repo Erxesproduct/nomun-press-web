@@ -77,7 +77,7 @@ interface SubmittedResult {
 function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket" | "custom" }) {
   const searchParams = useSearchParams();
   const { locale, t, localize } = useLanguage();
-  const { items, totalItems, removeItem, updateItem, clearCart } = useOrderCart();
+  const { items, totalItems, addItem, removeItem, updateItem, clearCart } = useOrderCart();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [activeTab, setActiveTab] = useState<"basket" | "custom">(defaultTab);
@@ -505,42 +505,85 @@ function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket"
                 </div>
               </div>
             ) : activeTab === "basket" ? (
-              /* ==================== TAB 1: ORDER BASKET ==================== */
+              /* ==================== TAB 1: ORDER BASKET + PRODUCT PICKER ==================== */
               <div className="space-y-8">
-                {items.length === 0 ? (
-                  <div className="border border-rule bg-white p-10 text-center space-y-5">
-                    <div className="inline-flex items-center justify-center w-14 h-14 bg-paper-warm border border-rule text-vermilion mx-auto">
-                      <ShoppingBag className="w-6 h-6" />
-                    </div>
-                    <div className="space-y-2 max-w-md mx-auto">
-                      <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink">
-                        {locale === "en"
-                          ? "Your order basket is empty"
-                          : "Таны захиалгын сагс хоосон байна"}
+                {/* Built-in Product Picker (so customers order right inside Header Orders) */}
+                <div className="border border-rule bg-white p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-rule">
+                    <div>
+                      <h2 className="font-serif text-2xl font-medium text-ink">
+                        {locale === "en" ? "Select Products to Order" : "Захиалах бүтээгдэхүүн сонгох"}
                       </h2>
-                      <p className="text-sm text-ink-muted leading-relaxed">
+                      <p className="text-xs text-ink-muted mt-0.5">
                         {locale === "en"
-                          ? "Explore our products and click any item to add it to your basket, or create a custom print order."
-                          : "Бүтээгдэхүүн цэснээс хүссэн хэвлэлээ дарж сагсандаа нэмэх эсвэл тусгай захиалга үүсгээрэй."}
+                          ? "Click + Add on any product to add it to your basket below."
+                          : "Хүссэн бүтээгдэхүүн дээрээ + Нэмэх дарж сагсандаа оруулна уу."}
                       </p>
                     </div>
-                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                      <Link
-                        href="/products"
-                        className="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-vermilion transition-colors"
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {services.map((svc) => (
+                      <div
+                        key={svc.id}
+                        className="flex items-center gap-3 border border-rule bg-paper-warm/35 p-2.5 hover:border-ink/40 transition-colors"
                       >
-                        <Plus className="w-4 h-4" />
-                        <span>{locale === "en" ? "Browse Products" : "Бүтээгдэхүүн сонгох"}</span>
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("custom")}
-                        className="inline-flex items-center gap-2 border border-ink bg-white text-ink px-6 py-3 text-sm font-medium hover:bg-ink hover:text-paper transition-colors cursor-pointer"
-                      >
-                        <SlidersHorizontal className="w-4 h-4" />
-                        <span>{locale === "en" ? "Custom Order" : "Тусгай захиалга"}</span>
-                      </button>
-                    </div>
+                        <div className="relative w-16 h-16 bg-paper-warm shrink-0 overflow-hidden">
+                          <Image
+                            src={svc.image}
+                            alt={localize(svc.title)}
+                            fill
+                            sizes="64px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-serif text-base font-medium text-ink truncate">
+                            {localize(svc.title)}
+                          </p>
+                          <p className="text-[11px] font-mono text-ink-muted truncate">
+                            {localize(svc.specs.standardSize)}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            addItem({
+                              productId: svc.id,
+                              title: svc.title,
+                              image: svc.image,
+                              quantity: svc.specs.minQty.replace(/\D/g, "") || "100",
+                              size: localize(svc.specs.standardSize),
+                              paper: svc.specs.paper,
+                              finish: svc.specs.finish,
+                              note: "",
+                            })
+                          }
+                          className="inline-flex items-center gap-1 bg-ink text-paper hover:bg-vermilion px-3 py-2 text-xs font-medium shrink-0 transition-colors cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>{locale === "en" ? "Add" : "Нэмэх"}</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {items.length === 0 ? (
+                  <div className="border border-dashed border-ink/25 bg-white p-8 text-center space-y-3">
+                    <p className="text-sm text-ink-muted">
+                      {locale === "en"
+                        ? "Your basket is empty. Add products above or switch to Custom Order for bespoke specifications."
+                        : "Сагс хоосон байна. Дээрх бүтээгдэхүүнээс нэмэх эсвэл Тусгай захиалга цэс рүү орно уу."}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("custom")}
+                      className="inline-flex items-center gap-2 border border-ink bg-white text-ink px-5 py-2.5 text-xs font-medium hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+                    >
+                      <SlidersHorizontal className="w-3.5 h-3.5" />
+                      <span>{locale === "en" ? "Switch to Custom Order" : "Тусгай захиалга руу орох"}</span>
+                    </button>
                   </div>
                 ) : (
                   <form onSubmit={handleBasketSubmit} className="space-y-8">
@@ -562,13 +605,13 @@ function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket"
                             ? `Selected Products (${items.length})`
                             : `Сонгосон бүтээгдэхүүн (${items.length})`}
                         </h2>
-                        <Link
-                          href="/products"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-vermilion hover:text-ink transition-colors"
+                        <button
+                          type="button"
+                          onClick={clearCart}
+                          className="text-xs font-mono uppercase tracking-[0.12em] text-ink-muted hover:text-vermilion transition-colors cursor-pointer"
                         >
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>{locale === "en" ? "Add More" : "Нэмж сонгох"}</span>
-                        </Link>
+                          {locale === "en" ? "Clear Basket" : "Сагс хоослох"}
+                        </button>
                       </div>
 
                       {items.map((item) => (
