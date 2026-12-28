@@ -157,7 +157,7 @@ export function VideoShowcaseSection() {
       id="videos"
       className="py-20 sm:py-28 bg-dark-studio text-paper border-b border-ink-soft scroll-mt-20"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl space-y-3">

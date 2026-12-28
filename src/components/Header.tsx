@@ -51,7 +51,7 @@ export function Header() {
         <div className="w-10 bg-brass" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         <div className="flex h-[76px] items-center justify-between gap-6">
           {/* Brand */}
           <Link

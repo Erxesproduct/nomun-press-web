@@ -14,7 +14,7 @@ export default function AboutPage() {
     <div className="bg-paper text-ink">
       {/* Page Header */}
       <section className="border-b border-rule bg-editorial-grid py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
               {t.about.eyebrow}
@@ -31,7 +31,7 @@ export default function AboutPage() {
 
       {/* Editorial Image & Mission / Vision */}
       <section className="py-16 sm:py-24 border-b border-rule">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-6">
             <div className="crop-frame p-3 border border-rule bg-paper-warm">
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -74,7 +74,7 @@ export default function AboutPage() {
 
       {/* Quality & Service */}
       <section className="py-16 sm:py-24 border-b border-rule bg-paper-warm/50">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <div className="max-w-2xl space-y-3 mb-14">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
@@ -102,7 +102,7 @@ export default function AboutPage() {
 
       {/* Production Capabilities */}
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <Reveal className="lg:col-span-5 space-y-4">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">

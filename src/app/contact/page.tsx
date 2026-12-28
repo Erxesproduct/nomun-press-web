@@ -77,7 +77,7 @@ export default function ContactPage() {
     <div className="bg-paper text-ink">
       {/* Header */}
       <section className="border-b border-rule bg-editorial-grid py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
               {t.contactPage.eyebrow}
@@ -94,7 +94,7 @@ export default function ContactPage() {
 
       {/* Contact Cards + Quick Form */}
       <section className="py-16 sm:py-24 border-b border-rule">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Contact Details */}
           <div className="lg:col-span-6 space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -318,7 +318,7 @@ export default function ContactPage() {
 
       {/* Google Maps Integration with Office / Factory Switcher */}
       <section className="py-16 sm:py-20 bg-paper-warm/40">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-6">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">

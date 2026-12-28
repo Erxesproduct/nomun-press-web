@@ -28,7 +28,7 @@ export default function HomePage() {
     <div className="bg-paper text-ink">
       {/* ==================== HERO SECTION ==================== */}
       <section className="relative overflow-hidden border-b border-rule bg-editorial-grid">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             {/* Editorial Copy */}
             <div className="lg:col-span-6 space-y-7">
@@ -145,7 +145,7 @@ export default function HomePage() {
 
       {/* ==================== FEATURED SERVICES (1-ROW CAROUSEL) ==================== */}
       <section className="py-20 sm:py-28 border-b border-rule bg-warm-tint">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl space-y-3">
@@ -234,7 +234,7 @@ export default function HomePage() {
 
       {/* ==================== EDITORIAL PROCESS ==================== */}
       <section className="py-20 sm:py-28 bg-dark-studio text-paper">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16">
               <div className="lg:col-span-7 space-y-3">
@@ -279,7 +279,7 @@ export default function HomePage() {
 
       {/* ==================== PORTFOLIO PREVIEW (1-ROW CAROUSEL) ==================== */}
       <section className="py-20 sm:py-28 border-b border-rule bg-white">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl space-y-3">
@@ -349,7 +349,7 @@ export default function HomePage() {
 
       {/* ==================== WHY NOMUN PRESS ==================== */}
       <section className="py-20 sm:py-28 border-b border-rule bg-warm-tint">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <div className="max-w-2xl space-y-3 mb-14">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">

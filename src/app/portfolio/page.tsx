@@ -28,7 +28,7 @@ export default function PortfolioPage() {
     <div className="bg-paper text-ink">
       {/* Header */}
       <section className="border-b border-rule bg-editorial-grid py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
               {t.portfolioPage.eyebrow}
@@ -75,7 +75,7 @@ export default function PortfolioPage() {
 
       {/* Gallery Grid */}
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <motion.div
             layout
             className="grid grid-cols-1 md:grid-cols-2 gap-8"

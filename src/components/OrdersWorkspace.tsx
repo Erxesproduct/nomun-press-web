@@ -380,7 +380,7 @@ function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket"
     <div className="bg-paper text-ink">
       {/* Header & Mode Switcher Tabs */}
       <section className="border-b border-rule bg-editorial-grid py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
               {locale === "en" ? "NOMUN PRESS Orders" : "НОМУН ПРЕСС Захиалга"}
@@ -453,7 +453,7 @@ function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket"
 
       {/* Main Content */}
       <section className="py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-8">
             {submitted ? (
               <div className="border border-emerald-800/30 bg-emerald-50/50 p-8 sm:p-10 space-y-6">
@@ -522,50 +522,62 @@ function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket"
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {services.map((svc) => (
-                      <div
-                        key={svc.id}
-                        className="flex items-center gap-3 border border-rule bg-paper-warm/35 p-2.5 hover:border-ink/40 transition-colors"
-                      >
-                        <div className="relative w-16 h-16 bg-paper-warm shrink-0 overflow-hidden">
-                          <Image
-                            src={svc.image}
-                            alt={localize(svc.title)}
-                            fill
-                            sizes="64px"
-                            className="object-cover"
-                          />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="font-serif text-base font-medium text-ink truncate">
-                            {localize(svc.title)}
-                          </p>
-                          <p className="text-[11px] font-mono text-ink-muted truncate">
-                            {localize(svc.specs.standardSize)}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            addItem({
-                              productId: svc.id,
-                              title: svc.title,
-                              image: svc.image,
-                              quantity: svc.specs.minQty.replace(/\D/g, "") || "100",
-                              size: localize(svc.specs.standardSize),
-                              paper: svc.specs.paper,
-                              finish: svc.specs.finish,
-                              note: "",
-                            })
-                          }
-                          className="inline-flex items-center gap-1 bg-ink text-paper hover:bg-vermilion px-3 py-2 text-xs font-medium shrink-0 transition-colors cursor-pointer"
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {services.map((svc) => {
+                      const inBasket = items.some((it) => it.productId === svc.id);
+                      return (
+                        <div
+                          key={svc.id}
+                          className={`flex items-center gap-3 border p-3 transition-colors ${
+                            inBasket
+                              ? "border-vermilion/60 bg-vermilion/[0.04]"
+                              : "border-rule bg-paper-warm/35 hover:border-ink/40"
+                          }`}
                         >
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>{locale === "en" ? "Add" : "Нэмэх"}</span>
-                        </button>
-                      </div>
-                    ))}
+                          <div className="relative w-16 h-16 bg-paper-warm shrink-0 overflow-hidden">
+                            <Image
+                              src={svc.image}
+                              alt={localize(svc.title)}
+                              fill
+                              sizes="64px"
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-serif text-base font-medium text-ink truncate">
+                              {localize(svc.title)}
+                            </p>
+                            <p className="text-[11px] font-mono text-ink-muted truncate">
+                              {localize(svc.specs.standardSize)}
+                            </p>
+                            {inBasket && (
+                              <span className="inline-block mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-vermilion font-semibold">
+                                {locale === "en" ? "✓ In Basket" : "✓ Сагсанд орсон"}
+                              </span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              addItem({
+                                productId: svc.id,
+                                title: svc.title,
+                                image: svc.image,
+                                quantity: svc.specs.minQty.replace(/\D/g, "") || "100",
+                                size: localize(svc.specs.standardSize),
+                                paper: svc.specs.paper,
+                                finish: svc.specs.finish,
+                                note: "",
+                              })
+                            }
+                            className="inline-flex items-center gap-1 bg-ink text-paper hover:bg-vermilion px-3.5 py-2 text-xs font-medium shrink-0 transition-colors cursor-pointer"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            <span>{locale === "en" ? "Add" : "Нэмэх"}</span>
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -597,27 +609,32 @@ function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket"
                       </div>
                     )}
 
-                    {/* Basket Items List */}
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between pb-3 border-b border-rule">
-                        <h2 className="font-serif text-2xl font-medium">
-                          {locale === "en"
-                            ? `Selected Products (${items.length})`
-                            : `Сонгосон бүтээгдэхүүн (${items.length})`}
-                        </h2>
+                    {/* Visually Distinct Selected Basket Panel */}
+                    <div className="border-2 border-ink bg-[#FFF7EE] shadow-[0_16px_40px_rgba(17,18,21,0.1)] overflow-hidden">
+                      <div className="bg-ink text-paper px-6 py-4 flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <ShoppingBag className="w-5 h-5 text-brass" />
+                          <h2 className="font-serif text-2xl font-medium">
+                            {locale === "en" ? "Selected Products" : "Сонгосон бүтээгдэхүүн"}
+                          </h2>
+                          <span className="inline-flex items-center justify-center min-w-[26px] h-6 px-2 rounded-full bg-vermilion text-paper font-mono text-xs font-bold">
+                            {items.length}
+                          </span>
+                        </div>
                         <button
                           type="button"
                           onClick={clearCart}
-                          className="text-xs font-mono uppercase tracking-[0.12em] text-ink-muted hover:text-vermilion transition-colors cursor-pointer"
+                          className="text-xs font-mono uppercase tracking-[0.12em] text-paper/75 hover:text-vermilion transition-colors cursor-pointer"
                         >
                           {locale === "en" ? "Clear Basket" : "Сагс хоослох"}
                         </button>
                       </div>
 
+                      <div className="p-5 sm:p-6 space-y-4">
                       {items.map((item) => (
                         <div
                           key={item.id}
-                          className="border border-rule bg-white p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start"
+                          className="border border-vermilion/25 bg-white p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start shadow-sm"
                         >
                           <div className="relative w-full sm:w-28 aspect-[4/3] sm:aspect-square bg-paper-warm shrink-0 overflow-hidden">
                             <Image
@@ -690,6 +707,7 @@ function OrdersWorkspaceInner({ defaultTab = "basket" }: { defaultTab?: "basket"
                           </div>
                         </div>
                       ))}
+                      </div>
                     </div>
 
                     {/* Customer Contact + Delivery */}
