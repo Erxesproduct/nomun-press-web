@@ -1,61 +1,148 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import { Play, ExternalLink, Eye } from "lucide-react";
+import { Play, ExternalLink, Eye, Volume2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "./Reveal";
 
 export interface PressVideo {
   id: string;
   reelUrl: string;
-  thumb: string;
+  videoSrc: string;
+  poster?: string;
   views: string;
+  tag: { en: string; mn: string };
   title: { en: string; mn: string };
   caption: { en: string; mn: string };
 }
 
 export const pressVideos: PressVideo[] = [
   {
-    id: "card-slitter-reel",
+    id: "online-business-cards",
     reelUrl: "https://www.facebook.com/reel/827991073292419/",
-    thumb: "/images/real/reel-03.jpg",
+    videoSrc: "/videos/fb/reel-online-cards.mp4",
+    poster: "/images/real/reel-03.jpg",
     views: "390K",
+    tag: { en: "Business Cards", mn: "Нэрийн хуудас" },
     title: {
-      en: "Automated Business Card Cutting",
-      mn: "Нэрийн хуудасны автомат зүсэлт",
+      en: "Order Your Business Cards Online",
+      mn: "Нэрийн хуудсаа онлайнаар захиалаарай",
     },
     caption: {
-      en: "Watch our high-precision business card cutter trim crisp, uniform stacks in seconds.",
-      mn: "Нэрийн хуудсыг өндөр нарийвчлалтайгаар жигд, цэвэрхэн зүсэж буй үйлдвэрлэлийн явц.",
+      en: "Watch our automated card slitter trim crisp, uniform stacks in seconds. Orders of 200+ include a free desk holder.",
+      mn: "Нэрийн хуудасны автомат зүсэгч дамжлага. 200+ захиалга бүрт ширээний нэрийн хуудасны суурь бэлэглэнэ.",
     },
   },
   {
-    id: "guillotine-reel",
+    id: "first-impression-reel",
     reelUrl: "https://www.facebook.com/reel/2039651280269029/",
-    thumb: "/images/real/reel-02.jpg",
+    videoSrc: "/videos/fb/reel-first-impression.mp4",
+    poster: "/images/real/reel-02.jpg",
     views: "293K",
+    tag: { en: "Studio Press", mn: "Үйлдвэрлэл" },
     title: {
-      en: "Precision Industrial Paper Cutting",
-      mn: "Үйлдвэрийн нарийн цаас зүсэгч",
+      en: "Create the Perfect First Impression",
+      mn: "Анхны сэтгэгдлийг төгс бүтээ",
     },
     caption: {
-      en: "Hydraulic guillotine trimming for books, brochures, and commercial print runs.",
-      mn: "Ном, брошюр болон их тоотой хэвлэлийн хуудас зүсэлтийн дамжлага.",
+      en: "Precision industrial paper cutting and finishing straight from the NOMUN PRESS production floor.",
+      mn: "НОМУН ПРЕСС хэвлэлийн төвийн үйлдвэрлэлийн дамжлага, нарийн цаас зүсэлт ба өнгөлгөө.",
     },
   },
   {
-    id: "promo-poster-reel",
+    id: "seasonal-promo-reel",
     reelUrl: "https://www.facebook.com/reel/2740872403012283/",
-    thumb: "/images/real/reel-01.jpg",
+    videoSrc: "/videos/fb/reel-promo.mp4",
+    poster: "/images/real/reel-01.jpg",
     views: "236K",
+    tag: { en: "Special Offer", mn: "Хямдрал" },
     title: {
-      en: "Large-Format Poster & Campaign Print",
-      mn: "Зурагт хуудас ба Сурталчилгааны хэвлэл",
+      en: "Seasonal Print Campaign & Offers",
+      mn: "Шинэ жилийн хямдрал ба Баярын хэвлэл",
     },
     caption: {
-      en: "Vibrant full-color promotional posters printed on our studio production line.",
-      mn: "Тод өнгөний ялгаралтай сурталчилгааны зурагт хуудас, постер хэвлэл.",
+      en: "Vibrant full-color campaign prints, calendars, and corporate holiday gift printing.",
+      mn: "Тод өнгөний ялгаралтай баярын урамшуулалт хэвлэл, хуанли болон байгууллагын бэлгийн багц.",
+    },
+  },
+  {
+    id: "plastic-id-cards-reel",
+    reelUrl: "https://www.facebook.com/reel/25202270296140415/",
+    videoSrc: "/videos/fb/reel-plastic-id.mp4",
+    poster: "/images/fb/lanyards-2.jpg",
+    views: "90K",
+    tag: { en: "PVC ID Cards", mn: "Пластик үнэмлэх" },
+    title: {
+      en: "Plastic Employee ID Card Printing",
+      mn: "Ажлын пластик үнэмлэх хэвлэл",
+    },
+    caption: {
+      en: "Durable double-sided PVC staff ID cards, membership cards, and access badges printed in-house.",
+      mn: "Байгууллагын ажилтны пластик үнэмлэх, гишүүнчлэлийн карт болон нэвтрэх картын хэвлэл.",
+    },
+  },
+  {
+    id: "lanyards-badges-reel",
+    reelUrl: "https://www.facebook.com/reel/1790625342037156/",
+    videoSrc: "/videos/fb/reel-lanyards.mp4",
+    poster: "/images/fb/lanyards-1.jpg",
+    views: "83K",
+    tag: { en: "Lanyards", mn: "Мандат & Оосор" },
+    title: {
+      en: "Custom Event Badges & Lanyards",
+      mn: "Ажлын мандат, оосор, үнэмлэх хэвлэл",
+    },
+    caption: {
+      en: "Full-color sublimation printed lanyards with sturdy metal clasps for conferences and teams.",
+      mn: "Хоёр талын бүрэн өнгөт хэвлэлтэй, бат бөх төмөр дэгээтэй мандат болон үнэмлэхний оосор.",
+    },
+  },
+  {
+    id: "photobook-reel",
+    reelUrl: "https://www.facebook.com/reel/2103521647016475/",
+    videoSrc: "/videos/fb/reel-photobook.mp4",
+    poster: "/images/fb/cover.jpg",
+    views: "40K",
+    tag: { en: "Photobooks", mn: "Дурсамжийн ном" },
+    title: {
+      en: "Turn Precious Memories Into a Book",
+      mn: "Хамгийн нандин дурсамжаа ном болгоё!",
+    },
+    caption: {
+      en: "Hardcover photobooks, family albums, and custom-bound books printed with archival color fidelity.",
+      mn: "Хатуу хавтастай фото ном, дурсамжийн албум болон захиалгат номын өндөр чанарын хэвлэл.",
+    },
+  },
+  {
+    id: "brochures-flyers-reel",
+    reelUrl: "https://www.facebook.com/reel/1166713625830232/",
+    videoSrc: "/videos/fb/reel-brochures.mp4",
+    poster: "/images/fb/standing-banner-1.jpg",
+    views: "34K",
+    tag: { en: "Brochures", mn: "Брошур & Тараах" },
+    title: {
+      en: "Brochures & Promotional Flyers",
+      mn: "Брошур, тараах материал хэвлэл",
+    },
+    caption: {
+      en: "Crisp folded brochures, company profiles, and promotional flyers printed in fast turnaround runs.",
+      mn: "Нугалаатай брошур, байгууллагын танилцуулга болон сурталчилгааны тараах материалын хэвлэл.",
+    },
+  },
+  {
+    id: "event-wristbands-reel",
+    reelUrl: "https://www.facebook.com/reel/5016059415287698/",
+    videoSrc: "/videos/fb/reel-wristbands.mp4",
+    poster: "/images/fb/lanyards-4.jpg",
+    views: "10K",
+    tag: { en: "Wristbands", mn: "Такс хэвлэл" },
+    title: {
+      en: "Fabric & Paper Event Wristbands",
+      mn: "Даавуун болон цаасан такс хэвлэл",
+    },
+    caption: {
+      en: "Custom-branded fabric and tear-resistant paper wristbands for concerts, festivals, and VIP events.",
+      mn: "Тоглолт, фестивал болон арга хэмжээнд зориулсан лого, загвартай даавуун болон цаасан такс.",
     },
   },
 ];
@@ -74,7 +161,9 @@ export function VideoShowcaseSection() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl space-y-3">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-brass">
-                {locale === "en" ? "Production Reels · Live Studio" : "Үйлдвэрлэлийн бичлэг · Reels"}
+                {locale === "en"
+                  ? "Official Facebook Reels · 8 Studio Videos"
+                  : "Facebook хуудасны бодит бичлэгүүд · 8 Reels"}
               </p>
               <h2 className="font-serif text-3xl sm:text-5xl font-medium leading-[1.1]">
                 {locale === "en"
@@ -83,8 +172,8 @@ export function VideoShowcaseSection() {
               </h2>
               <p className="text-base text-paper/70 leading-relaxed">
                 {locale === "en"
-                  ? "Watch our most-viewed printing reels straight from our production floor—click any video to play inline."
-                  : "Манай үйлдвэрийн бодит дамжлага, хамгийн их үзэлттэй хэвлэлийн бичлэгүүдийг шууд тоглуулж үзээрэй."}
+                  ? "Watch real printing reels straight from our NOMUN PRESS Facebook page—click any video to play instantly with sound."
+                  : "Номун принт хэвлэлийн төвийн Facebook хуудасны бодит бичлэгүүдийг шууд эндээс дуутайгаар тоглуулж үзээрэй."}
               </p>
             </div>
             <a
@@ -101,24 +190,22 @@ export function VideoShowcaseSection() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pressVideos.map((video, idx) => {
             const isPlaying = playingId === video.id;
-            const embedSrc = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
-              video.reelUrl
-            )}&show_text=false&autoplay=true`;
 
             return (
-              <Reveal key={video.id} delay={idx * 0.08}>
+              <Reveal key={video.id} delay={(idx % 4) * 0.06}>
                 <article className="border border-paper/15 bg-ink-soft/40 overflow-hidden flex flex-col h-full">
-                  <div className="relative aspect-[3/4] w-full bg-black overflow-hidden">
+                  <div className="relative aspect-[9/14] w-full bg-black overflow-hidden">
                     {isPlaying ? (
-                      <iframe
-                        title={localize(video.title)}
-                        src={embedSrc}
-                        className="absolute inset-0 w-full h-full border-0"
-                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                        allowFullScreen
+                      <video
+                        src={video.videoSrc}
+                        poster={video.poster}
+                        controls
+                        autoPlay
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover bg-black"
                       />
                     ) : (
                       <button
@@ -127,37 +214,48 @@ export function VideoShowcaseSection() {
                         aria-label={`Play ${localize(video.title)}`}
                         className="group relative w-full h-full block text-left cursor-pointer"
                       >
-                        <Image
-                          src={video.thumb}
-                          alt={localize(video.title)}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        <video
+                          src={`${video.videoSrc}#t=0.5`}
+                          poster={video.poster}
+                          muted
+                          playsInline
+                          preload="metadata"
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/25" />
 
                         {/* View count pill */}
-                        <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 bg-black/70 backdrop-blur-sm text-paper px-2.5 py-1 font-mono text-xs">
+                        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-black/75 backdrop-blur-sm text-paper px-2.5 py-1 font-mono text-[11px]">
                           <Eye className="w-3.5 h-3.5 text-brass" />
                           <span>{video.views}</span>
                         </span>
 
+                        {/* Product tag */}
+                        <span className="absolute top-3 right-3 bg-vermilion/90 text-paper px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em]">
+                          {localize(video.tag)}
+                        </span>
+
                         {/* Play Button */}
                         <span className="absolute inset-0 flex items-center justify-center">
-                          <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-paper/95 text-ink shadow-2xl group-hover:bg-vermilion group-hover:text-paper group-hover:scale-110 transition-all duration-200">
-                            <Play className="w-6 h-6 ml-0.5 fill-current" />
+                          <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-paper/95 text-ink shadow-2xl group-hover:bg-vermilion group-hover:text-paper group-hover:scale-110 transition-all duration-200">
+                            <Play className="w-5 h-5 ml-0.5 fill-current" />
                           </span>
+                        </span>
+
+                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 text-[11px] font-mono text-paper/85">
+                          <Volume2 className="w-3.5 h-3.5 text-brass" />
+                          <span>{locale === "en" ? "Click to play" : "Дарж үзэх"}</span>
                         </span>
                       </button>
                     )}
                   </div>
 
-                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                     <div className="space-y-1.5">
-                      <h3 className="font-serif text-xl font-medium text-paper">
+                      <h3 className="font-serif text-lg font-medium text-paper leading-snug">
                         {localize(video.title)}
                       </h3>
-                      <p className="text-xs sm:text-sm text-paper/68 leading-relaxed">
+                      <p className="text-xs text-paper/68 leading-relaxed">
                         {localize(video.caption)}
                       </p>
                     </div>
@@ -170,11 +268,11 @@ export function VideoShowcaseSection() {
                       >
                         {isPlaying
                           ? locale === "en"
-                            ? "Close Player"
-                            : "Тоглуулагч хаах"
+                            ? "Close"
+                            : "Хаах"
                           : locale === "en"
-                          ? "Play Video"
-                          : "Бичлэг үзэх"}
+                          ? "Play Reel"
+                          : "Тоглуулах"}
                       </button>
                       <a
                         href={video.reelUrl}

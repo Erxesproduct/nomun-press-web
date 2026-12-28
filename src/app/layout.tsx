@@ -63,10 +63,10 @@ export const metadata: Metadata = {
     siteName: "NOMUN PRESS",
     images: [
       {
-        url: "/images/hero-press.jpg",
-        width: 1408,
-        height: 768,
-        alt: "NOMUN PRESS Precision Offset Printing",
+        url: "/images/fb/cover.jpg",
+        width: 960,
+        height: 640,
+        alt: "NOMUN PRESS — Номун принт хэвлэлийн төв",
       },
     ],
   },
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "NOMUN PRESS — Bringing Your Ideas to Print.",
     description: "Professional Printing Solutions. Quality You Can Trust.",
-    images: ["/images/hero-press.jpg"],
+    images: ["/images/fb/cover.jpg"],
   },
 };
 

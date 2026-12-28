@@ -3,9 +3,8 @@ import { LocalizedText } from "./siteConfig";
 export type PortfolioCategory =
   | "all"
   | "business-cards"
-  | "books-editorial"
-  | "packaging"
-  | "brochures"
+  | "lanyards-ids"
+  | "banners"
   | "production";
 
 export interface PortfolioItem {
@@ -26,19 +25,18 @@ export interface PortfolioItem {
 
 export const portfolioCategories: { id: PortfolioCategory; label: LocalizedText }[] = [
   { id: "all", label: { en: "All Works", mn: "Бүх бүтээл" } },
-  { id: "business-cards", label: { en: "Business Cards & Lanyards", mn: "Нэрийн хуудас & Мандат" } },
-  { id: "brochures", label: { en: "Banners, Stands & Posters", mn: "Стенд, Постер & Тараах" } },
-  { id: "production", label: { en: "Press & Factory Floor", mn: "Үйлдвэрлэл & Машин" } },
-  { id: "books-editorial", label: { en: "Books & Catalogues", mn: "Ном & Каталоги" } },
-  { id: "packaging", label: { en: "Packaging & Labels", mn: "Савлагаа & Шошго" } },
+  { id: "business-cards", label: { en: "Business Cards", mn: "Нэрийн хуудас" } },
+  { id: "lanyards-ids", label: { en: "ID Cards & Lanyards", mn: "Мандат & Оосор" } },
+  { id: "banners", label: { en: "Standing Banners & Posters", mn: "Босоо стенд & Постер" } },
+  { id: "production", label: { en: "Studio & Production", mn: "Үйлдвэрлэл & Заавар" } },
 ];
 
 export const portfolioItems: PortfolioItem[] = [
   {
     id: "pasch-lanyards",
-    category: "business-cards",
-    serviceId: "corporate-stationery",
-    image: "/images/real/work-07.jpg",
+    category: "lanyards-ids",
+    serviceId: "id-cards-lanyards",
+    image: "/images/fb/lanyards-1.jpg",
     aspect: "wide",
     title: {
       en: "Custom Printed Event Lanyards & ID Badges",
@@ -59,10 +57,58 @@ export const portfolioItems: PortfolioItem[] = [
     },
   },
   {
+    id: "business-cards-holder-promo",
+    category: "business-cards",
+    serviceId: "business-cards",
+    image: "/images/fb/card-holder-2.jpg",
+    aspect: "square",
+    title: {
+      en: "200+ Business Cards + Free Desk Card Holder",
+      mn: "200+ Нэрийн хуудас + Ширээний суурь бэлэгтэй",
+    },
+    client: {
+      en: "NOMUN PRESS Official Promotion",
+      mn: "НОМУН ПРЕСС Албан ёсны урамшуулал",
+    },
+    description: {
+      en: "Every business card order of 200+ pieces receives a complimentary desktop business card holder—designed and printed in-house.",
+      mn: "200 ширхэгээс дээш нэрийн хуудасны захиалга бүрт ширээний business card holder бэлэглэх урамшуулал.",
+    },
+    specs: {
+      paper: "350–400gsm Premium Matte Cardstock",
+      technique: { en: "Offset & Digital Press", mn: "Офсет & Дижитал хэвлэл" },
+      finish: { en: "Matte Lamination + Free Desk Stand", mn: "Матт бүрэлт + Ширээний суурь" },
+    },
+  },
+  {
+    id: "business-cards-showcase",
+    category: "business-cards",
+    serviceId: "business-cards",
+    image: "/images/fb/business-cards-1.jpg",
+    aspect: "square",
+    title: {
+      en: "Executive Black & Gold Business Cards",
+      mn: "Тансаг зэрэглэлийн нэрийн хуудас",
+    },
+    client: {
+      en: "NOMUN PRESS Business Card Suite",
+      mn: "НОМУН ПРЕСС Нэрийн хуудас",
+    },
+    description: {
+      en: "Custom-designed and precision-printed corporate business cards with bold typography, foil accents, and sharp edges.",
+      mn: "Нэрийн хуудасны эх бэлтгэл болон хэвлэлийн цогц үйлчилгээ.",
+    },
+    specs: {
+      paper: "350–400gsm Matte / Foil Stock",
+      technique: { en: "Offset & Digital + Foil", mn: "Офсет & Дижитал + Фольга" },
+      finish: { en: "Matte Lamination & Gold Accent", mn: "Матт бүрэлт & Алтан даралт" },
+    },
+  },
+  {
     id: "standing-x-banners",
-    category: "brochures",
+    category: "banners",
     serviceId: "posters-banners",
-    image: "/images/real/work-13.jpg",
+    image: "/images/fb/standing-banner-2.jpg",
     aspect: "square",
     title: {
       en: "Standing X-Stand Display Banners",
@@ -83,58 +129,34 @@ export const portfolioItems: PortfolioItem[] = [
     },
   },
   {
-    id: "business-cards-showcase",
-    category: "business-cards",
-    serviceId: "business-cards",
-    image: "/images/real/work-03.jpg",
-    aspect: "square",
-    title: {
-      en: "Executive Black & Gold Business Cards",
-      mn: "Тансаг зэрэглэлийн нэрийн хуудас",
-    },
-    client: {
-      en: "NOMUN PRESS Business Card Suite",
-      mn: "НОМУН ПРЕСС Нэрийн хуудас",
-    },
-    description: {
-      en: "Custom-designed and precision-printed corporate business cards. Orders of 200+ include a complimentary desktop business card holder.",
-      mn: "Эх бэлтгэл болон хэвлэлийн цогц үйлчилгээ. 200 ширхэгээс дээш захиалга бүрт ширээний нэрийн хуудасны суурь бэлэглэнэ.",
-    },
-    specs: {
-      paper: "350–400gsm Matte / Foil Stock",
-      technique: { en: "Offset & Digital + Foil", mn: "Офсет & Дижитал + Фольга" },
-      finish: { en: "Matte Lamination & Gold Accent", mn: "Матт бүрэлт & Алтан даралт" },
-    },
-  },
-  {
     id: "promotional-posters-flyers",
-    category: "brochures",
+    category: "banners",
     serviceId: "flyers-brochures",
-    image: "/images/real/work-12.jpg",
+    image: "/images/fb/standing-banner-1.jpg",
     aspect: "square",
     title: {
-      en: "Commercial Posters & Promotional Prints",
-      mn: "Зурагт хуудас ба Сурталчилгааны материал",
+      en: "Commercial Posters & Opening Displays",
+      mn: "Зурагт хуудас ба Сурталчилгааны стенд",
     },
     client: {
       en: "Ellis Nailroom · Novera Global",
       mn: "Ellis Nailroom · Novera Global",
     },
     description: {
-      en: "Crisp QR-enabled posters and opening flyers printed with sharp typography and rich color reproduction.",
-      mn: "Нээлтийн урамшуулал, QR кодтой сурталчилгааны зурагт хуудас болон тараах материалын өндөр чанарын хэвлэл.",
+      en: "Crisp QR-enabled standing posters and grand-opening promotional prints with vibrant color accuracy.",
+      mn: "Нээлтийн урамшуулал, QR кодтой сурталчилгааны зурагт хуудас болон босоо стендийн өндөр чанарын хэвлэл.",
     },
     specs: {
-      paper: "200–250gsm Coated Art Paper",
+      paper: "200–250gsm Coated Art / Matte Film",
       technique: { en: "Full-Color CMYK Press", mn: "Бүрэн өнгөт CMYK хэвлэл" },
-      finish: { en: "Precision Trim & Protective Coat", mn: "Нарийн зүсэлт & Хамгаалалтын бүрэлт" },
+      finish: { en: "Precision Trim & Stand Mounting", mn: "Нарийн зүсэлт & Суурь бэхэлгээ" },
     },
   },
   {
     id: "hispeed-rollup-stand",
-    category: "brochures",
+    category: "banners",
     serviceId: "posters-banners",
-    image: "/images/real/work-14.jpg",
+    image: "/images/fb/standing-banner-3.jpg",
     aspect: "tall",
     title: {
       en: "Retail Standing Banner Campaign",
@@ -152,6 +174,54 @@ export const portfolioItems: PortfolioItem[] = [
       paper: "80×180cm Anti-Curl Matte Film",
       technique: { en: "Eco-Solvent Wide Format", mn: "Эко өргөн форматын хэвлэл" },
       finish: { en: "Reinforced Corners + Stand", mn: "Бэхэлгээтэй булан + Суурь" },
+    },
+  },
+  {
+    id: "corporate-lanyards-collection",
+    category: "lanyards-ids",
+    serviceId: "id-cards-lanyards",
+    image: "/images/fb/lanyards-4.jpg",
+    aspect: "square",
+    title: {
+      en: "Corporate & Conference Lanyard Series",
+      mn: "Байгууллагын мандат, оосорны цуврал",
+    },
+    client: {
+      en: "Mongolian Corporate & Event Clients",
+      mn: "Байгууллага ба Арга хэмжээний захиалагчид",
+    },
+    description: {
+      en: "Vibrant multi-color printed lanyards and ID badge straps produced in bulk with custom logos and metal clips.",
+      mn: "Байгууллагын логотой, олон өнгийн сонголттой мандат болон ажлын үнэмлэхний оосорны бөөний хэвлэл.",
+    },
+    specs: {
+      paper: "20mm Polyester Satin Strap",
+      technique: { en: "Heat Transfer Sublimation", mn: "Дулааны өнгөт хэвлэл" },
+      finish: { en: "Swivel Hook & Safety Buckle", mn: "Төмөр дэгээ & Түгжээ" },
+    },
+  },
+  {
+    id: "business-cards-collection-2",
+    category: "business-cards",
+    serviceId: "business-cards",
+    image: "/images/fb/business-cards-3.jpg",
+    aspect: "square",
+    title: {
+      en: "Minimalist Corporate Business Card Designs",
+      mn: "Орчин үеийн загвартай нэрийн хуудаснууд",
+    },
+    client: {
+      en: "NOMUN PRESS Graphic Design Studio",
+      mn: "НОМУН ПРЕСС Эх бэлтгэлийн студи",
+    },
+    description: {
+      en: "Clean bilingual layouts crafted by our in-house graphic designers and printed on crisp heavy stocks.",
+      mn: "Манай дизайнеруудын урласан орчин үеийн цэгцтэй загвар, зузаан цаасан дээрх өндөр чанарын хэвлэл.",
+    },
+    specs: {
+      paper: "350gsm Matte Coated Cardstock",
+      technique: { en: "CMYK Digital & Offset", mn: "CMYK Дижитал & Офсет" },
+      finish: { en: "Double-Sided Matte Lamination", mn: "Хоёр талын матт бүрэлт" },
     },
   },
   {
@@ -181,7 +251,7 @@ export const portfolioItems: PortfolioItem[] = [
   {
     id: "industrial-paper-cutter",
     category: "production",
-    serviceId: "custom-printing",
+    serviceId: "books-magazines",
     image: "/images/real/reel-02.jpg",
     aspect: "square",
     title: {
@@ -193,8 +263,8 @@ export const portfolioItems: PortfolioItem[] = [
       mn: "НОМУН ПРЕСС Үйлдвэр (ХУД)",
     },
     description: {
-      en: "Heavy-duty programmable paper cutting for books, annual reports, catalogues, and large commercial batches.",
-      mn: "Ном, тайлан, каталоги болон их тоотой хэвлэлийн хуудсыг нарийн хэмжээгээр зүсэх үйлдвэрийн дамжлага.",
+      en: "Heavy-duty programmable paper cutting for books, photobooks, annual reports, catalogues, and commercial batches.",
+      mn: "Ном, фото ном, тайлан, каталоги болон их тоотой хэвлэлийн хуудсыг нарийн хэмжээгээр зүсэх үйлдвэрийн дамжлага.",
     },
     specs: {
       paper: "Up to 500-Sheet Stack Capacity",
@@ -203,51 +273,51 @@ export const portfolioItems: PortfolioItem[] = [
     },
   },
   {
-    id: "books-magazines-editorial",
-    category: "books-editorial",
-    serviceId: "books-magazines",
-    image: "/images/books-magazines.jpg",
-    aspect: "wide",
+    id: "order-confirmation-guide",
+    category: "production",
+    serviceId: "custom-printing",
+    image: "/images/fb/order-guide-1.jpg",
+    aspect: "square",
     title: {
-      en: "Books, Magazines & Annual Reports",
-      mn: "Ном товхимол, Сэтгүүл ба Тайлан",
+      en: "Print Order & Confirmation Guide",
+      mn: "Хэвлэлийн захиалга өгөх баталгаажуулах заавар",
     },
     client: {
-      en: "Publishing & Corporate Editions",
-      mn: "Хэвлэл ба Байгууллагын боть",
+      en: "NOMUN PRESS Customer Care",
+      mn: "НОМУН ПРЕСС Хэрэглэгчийн үйлчилгээ",
     },
     description: {
-      en: "Complete book, magazine, diploma, photobook, and corporate report printing with hardcover and softcover binding.",
-      mn: "Ном товхимол, сэтгүүл, тайлан, photobook албум, дипломын хатуу болон зөөлөн хавтастай иж бүрэн хэвлэл.",
+      en: "Clear step-by-step print ordering and artwork confirmation guide—call 8800-8419 or 9455-5001 to place your order.",
+      mn: "Хэвлэлийн захиалга өгөх, эх бэлтгэл баталгаажуулах заавар. Захиалгын утас: 8800-8419, 9455-5001.",
     },
     specs: {
-      paper: "80–150gsm Book & Art Paper",
-      technique: { en: "Offset & Digital Publishing", mn: "Офсет ба Дижитал хэвлэл" },
-      finish: { en: "Hardcover / PUR / Saddle Stitch", mn: "Хатуу хавтас / PUR / Үдээс" },
+      paper: "Direct & Online Ordering",
+      technique: { en: "Pre-Press Proof Approval", mn: "Хэвлэлийн өмнөх баталгаажуулалт" },
+      finish: { en: "Office Pickup or Delivery", mn: "Оффисоос авах эсвэл Хүргэлт" },
     },
   },
   {
-    id: "packaging-paper-bags",
-    category: "packaging",
-    serviceId: "packaging-boxes",
-    image: "/images/packaging-boxes.jpg",
-    aspect: "square",
+    id: "nomun-press-studio-cover",
+    category: "production",
+    serviceId: "packaging-calendars",
+    image: "/images/fb/cover.jpg",
+    aspect: "wide",
     title: {
-      en: "Custom Boxes, Paper Bags & Labels",
-      mn: "Хайрцаг, Цаасан тор ба Шошго",
+      en: "NOMUN PRESS — Full-Service Printing Center",
+      mn: "Номун принт хэвлэлийн төв",
     },
     client: {
-      en: "Retail & Brand Packaging",
-      mn: "Брэндийн сав баглаа боодол",
+      en: "Ulaanbaatar, Mongolia · Always Open",
+      mn: "Улаанбаатар хот · Өдөр бүр нээлттэй",
     },
     description: {
-      en: "Bespoke packaging boxes, branded paper shopping bags, and custom product labels tailored for Mongolian businesses.",
-      mn: "Байгууллага, худалдааны брэндүүдэд зориулсан захиалгат хайрцаг, цаасан тор болон бүтээгдэхүүний шошго.",
+      en: "Office in Bayanzurkh District (Erkhet Office, 9th floor 901-3) and Printing Factory in Khan-Uul District (Jargalan Town).",
+      mn: "БЗД Эрхэт оффис 9 давхар 901-3 дахь захиалгын оффис болон ХУД Жаргалан Таун дахь хэвлэлийн үйлдвэр.",
     },
     specs: {
-      paper: "300–400gsm Carton / Rigid Board",
-      technique: { en: "Offset + Die-Cut", mn: "Офсет + Хэв зүсэлт" },
-      finish: { en: "Lamination, Foil & Emboss", mn: "Бүрэлт, Алтан даралт, Товгор" },
+      paper: "20+ Confirmed Print Products",
+      technique: { en: "Design · Signage · Press", mn: "Эх бэлтгэл · Хаяг реклам · Хэвлэл" },
+      finish: { en: "End-to-End Quality Control", mn: "Иж бүрэн чанарын хяналт" },
     },
   },
 ];

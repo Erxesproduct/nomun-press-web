@@ -1,15 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Play, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { services } from "@/data/services";
 import { Reveal } from "@/components/Reveal";
 
 export default function ServicesPage() {
   const { locale, t, localize } = useLanguage();
+  const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
 
   return (
     <div className="bg-paper text-ink">
@@ -88,33 +89,66 @@ export default function ServicesPage() {
                   id={service.id}
                   className="grid grid-cols-1 lg:grid-cols-12 border border-rule bg-paper overflow-hidden scroll-mt-24"
                 >
-                  {/* Image */}
+                  {/* Image / Real Facebook Reel */}
                   <div
-                    className={`relative lg:col-span-5 min-h-[260px] sm:min-h-[320px] bg-paper-warm ${
+                    className={`relative lg:col-span-5 min-h-[280px] sm:min-h-[340px] bg-paper-warm overflow-hidden ${
                       isEven ? "lg:order-2" : ""
                     }`}
                   >
-                    <Image
-                      src={service.image}
-                      alt={localize(service.title)}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover"
-                    />
-                    <span className="absolute top-4 left-4 bg-paper/92 px-3 py-1 font-mono text-xs font-medium text-ink">
-                      {service.code}
-                    </span>
-                    <span
-                      className={`absolute top-4 right-4 px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] ${
-                        service.confirmed
-                          ? "bg-emerald-900/90 text-paper"
-                          : "bg-ink/82 text-paper"
-                      }`}
-                    >
-                      {service.confirmed
-                        ? t.servicesPage.confirmedBadge
-                        : t.servicesPage.placeholderBadge}
-                    </span>
+                    {playingVideoId === service.id && service.video ? (
+                      <div className="relative w-full h-full min-h-[280px] sm:min-h-[340px] bg-black">
+                        <video
+                          src={service.video}
+                          poster={service.image}
+                          controls
+                          autoPlay
+                          playsInline
+                          className="absolute inset-0 w-full h-full object-contain bg-black"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setPlayingVideoId(null)}
+                          aria-label="Close video"
+                          className="absolute top-3 right-3 z-10 inline-flex items-center justify-center w-9 h-9 bg-ink/85 text-paper hover:bg-vermilion transition-colors cursor-pointer"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <>
+                        <Image
+                          src={service.image}
+                          alt={localize(service.title)}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 42vw"
+                          className="object-cover"
+                        />
+                        <span className="absolute top-4 left-4 bg-paper/92 px-3 py-1 font-mono text-xs font-medium text-ink">
+                          {service.code}
+                        </span>
+                        <span
+                          className={`absolute top-4 right-4 px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] ${
+                            service.confirmed
+                              ? "bg-emerald-900/90 text-paper"
+                              : "bg-ink/82 text-paper"
+                          }`}
+                        >
+                          {service.confirmed
+                            ? t.servicesPage.confirmedBadge
+                            : t.servicesPage.placeholderBadge}
+                        </span>
+                        {service.video && (
+                          <button
+                            type="button"
+                            onClick={() => setPlayingVideoId(service.id)}
+                            className="absolute bottom-4 left-4 inline-flex items-center gap-2 bg-ink/88 hover:bg-vermilion text-paper px-3.5 py-2 text-xs font-mono uppercase tracking-[0.12em] transition-colors cursor-pointer shadow-lg"
+                          >
+                            <Play className="w-3.5 h-3.5 fill-current" />
+                            <span>{locale === "en" ? "Watch Facebook Reel" : "Бичлэг үзэх"}</span>
+                          </button>
+                        )}
+                      </>
+                    )}
                   </div>
 
                   {/* Content */}

@@ -36,8 +36,8 @@ export default function AboutPage() {
             <div className="crop-frame p-3 border border-rule bg-paper-warm">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
-                  src="/images/craft-process.jpg"
-                  alt="NOMUN PRESS Craftsmanship and Color Proofing"
+                  src="/images/fb/cover.jpg"
+                  alt="NOMUN PRESS — Номун принт хэвлэлийн төв"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"

@@ -102,18 +102,21 @@ export default function HomePage() {
             >
               <div className="crop-frame bg-paper-warm p-2.5 sm:p-3.5 border border-rule shadow-[0_24px_60px_rgba(20,20,19,0.08)]">
                 <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden bg-ink">
-                  <Image
-                    src="/images/hero-press.jpg"
-                    alt="NOMUN PRESS Precision Offset Printing Press"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
+                  <video
+                    src="/videos/fb/reel-first-impression.mp4"
+                    poster="/images/fb/cover.jpg"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="absolute inset-0 w-full h-full object-cover"
                   />
                   {/* Subtle editorial registration caption overlay */}
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-ink/78 backdrop-blur-sm text-paper px-3.5 py-2 text-[11px] font-mono tracking-[0.12em]">
-                    <span>PRESS · 01 // SHEETFED OFFSET</span>
-                    <span className="text-brass">300 DPI · CMYK</span>
+                    <span>NOMUN PRESS · OFFICIAL STUDIO REEL</span>
+                    <a href="#videos" className="text-brass hover:text-paper transition-colors">
+                      8 REELS ↗
+                    </a>
                   </div>
                 </div>
               </div>
@@ -234,8 +237,8 @@ export default function HomePage() {
               <div className="lg:col-span-5">
                 <div className="relative aspect-[16/9] overflow-hidden border border-paper/15">
                   <Image
-                    src="/images/craft-process.jpg"
-                    alt="NOMUN PRESS Print Production & Color Calibration"
+                    src="/images/fb/cover.jpg"
+                    alt="NOMUN PRESS — Номун принт хэвлэлийн төв"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"
