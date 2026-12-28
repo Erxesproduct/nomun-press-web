@@ -1,0 +1,179 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Check, Info } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import { services } from "@/data/services";
+import { Reveal } from "@/components/Reveal";
+
+export default function ServicesPage() {
+  const { locale, t, localize } = useLanguage();
+  const hasPlaceholders = services.some((s) => !s.confirmed);
+
+  return (
+    <div className="bg-paper text-ink">
+      {/* Header */}
+      <section className="border-b border-rule bg-editorial-grid py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
+              {t.servicesPage.eyebrow}
+            </p>
+            <h1 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] max-w-4xl">
+              {t.servicesPage.title}
+            </h1>
+            <p className="mt-5 text-lg text-ink-muted leading-relaxed max-w-3xl">
+              {t.servicesPage.subtitle}
+            </p>
+
+            {hasPlaceholders && (
+              <div className="mt-8 flex items-start gap-3 border border-brass/50 bg-paper-warm/80 px-5 py-4 max-w-3xl">
+                <Info className="w-4 h-4 text-brass shrink-0 mt-0.5" />
+                <div className="text-xs sm:text-sm text-ink-soft leading-relaxed">
+                  <span className="font-semibold text-ink">
+                    {t.servicesPage.placeholderNoticeTitle}:{" "}
+                  </span>
+                  {t.servicesPage.placeholderNoticeText}
+                </div>
+              </div>
+            )}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Services Editorial List */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
+          {services.map((service, idx) => {
+            const isEven = idx % 2 === 1;
+            const highlights = service.highlights[locale];
+
+            return (
+              <Reveal key={service.id} delay={0.04}>
+                <article
+                  id={service.id}
+                  className="grid grid-cols-1 lg:grid-cols-12 border border-rule bg-paper overflow-hidden scroll-mt-24"
+                >
+                  {/* Image */}
+                  <div
+                    className={`relative lg:col-span-5 min-h-[260px] sm:min-h-[320px] bg-paper-warm ${
+                      isEven ? "lg:order-2" : ""
+                    }`}
+                  >
+                    <Image
+                      src={service.image}
+                      alt={localize(service.title)}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                    <span className="absolute top-4 left-4 bg-paper/92 px-3 py-1 font-mono text-xs font-medium text-ink">
+                      {service.code}
+                    </span>
+                    <span
+                      className={`absolute top-4 right-4 px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] ${
+                        service.confirmed
+                          ? "bg-emerald-900/90 text-paper"
+                          : "bg-ink/82 text-paper"
+                      }`}
+                    >
+                      {service.confirmed
+                        ? t.servicesPage.confirmedBadge
+                        : t.servicesPage.placeholderBadge}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <div
+                    className={`lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-7 ${
+                      isEven ? "lg:order-1" : ""
+                    }`}
+                  >
+                    <div className="space-y-4">
+                      <h2 className="font-serif text-3xl sm:text-4xl font-medium text-ink">
+                        {localize(service.title)}
+                      </h2>
+                      <p className="text-base text-ink-muted leading-relaxed">
+                        {localize(service.description)}
+                      </p>
+
+                      <ul className="pt-2 space-y-2">
+                        {highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-sm text-ink-soft"
+                          >
+                            <Check className="w-4 h-4 text-vermilion shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="pt-6 border-t border-rule flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                      <dl className="grid grid-cols-3 gap-4 sm:gap-6 text-xs">
+                        <div>
+                          <dt className="font-mono uppercase tracking-[0.14em] text-ink-muted">
+                            {t.servicesPage.specPaper}
+                          </dt>
+                          <dd className="mt-1 font-medium text-ink">
+                            {localize(service.specs.paper)}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-mono uppercase tracking-[0.14em] text-ink-muted">
+                            {t.servicesPage.specFinish}
+                          </dt>
+                          <dd className="mt-1 font-medium text-ink">
+                            {localize(service.specs.finish)}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-mono uppercase tracking-[0.14em] text-ink-muted">
+                            {t.servicesPage.specMinQty}
+                          </dt>
+                          <dd className="mt-1 font-medium text-ink">
+                            {service.specs.minQty}
+                          </dd>
+                        </div>
+                      </dl>
+
+                      <Link
+                        href={`/quote?product=${service.id}`}
+                        className="inline-flex items-center justify-center gap-2 bg-ink text-paper px-6 py-3 text-xs sm:text-sm font-medium tracking-[0.04em] hover:bg-vermilion transition-colors shrink-0"
+                      >
+                        <span>{t.servicesPage.requestQuoteBtn}</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Custom Inquiry Strip */}
+      <section className="py-16 sm:py-20 bg-paper-warm border-t border-rule">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium">
+              {t.servicesPage.customCtaTitle}
+            </h2>
+            <p className="text-base text-ink-muted">{t.servicesPage.customCtaDesc}</p>
+          </div>
+          <Link
+            href="/quote?product=custom-printing"
+            className="inline-flex items-center gap-2.5 bg-ink text-paper px-7 py-4 text-sm font-medium tracking-[0.04em] hover:bg-vermilion transition-colors shrink-0"
+          >
+            <span>{t.servicesPage.customCtaBtn}</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
