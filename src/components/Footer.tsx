@@ -63,8 +63,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-paper transition-colors">
-                  {t.nav.about}
+                <Link href="/products" className="hover:text-paper transition-colors">
+                  {t.nav.products}
                 </Link>
               </li>
               <li>
@@ -75,6 +75,11 @@ export function Footer() {
               <li>
                 <Link href="/portfolio" className="hover:text-paper transition-colors">
                   {t.nav.portfolio}
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-paper transition-colors">
+                  {t.nav.about}
                 </Link>
               </li>
               <li>

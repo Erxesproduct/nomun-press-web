@@ -5,6 +5,7 @@ export const translations = {
     nav: {
       home: "Home",
       about: "About Us",
+      products: "Products",
       services: "Services",
       portfolio: "Portfolio",
       quote: "Request a Quote",
@@ -276,6 +277,7 @@ export const translations = {
     nav: {
       home: "Нүүр",
       about: "Бидний тухай",
+      products: "Бүтээгдэхүүн",
       services: "Үйлчилгээ",
       portfolio: "Бүтээлүүд",
       quote: "Үнийн санал",
