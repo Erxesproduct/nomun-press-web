@@ -6,6 +6,8 @@ import {
   Mail,
   MapPin,
   Clock,
+  Building2,
+  Factory,
   MessageCircle,
   PhoneCall,
   ArrowUpRight,
@@ -18,6 +20,7 @@ import { Reveal } from "@/components/Reveal";
 
 export default function ContactPage() {
   const { t, localize } = useLanguage();
+  const [activeMap, setActiveMap] = useState<"office" | "factory">("office");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -57,6 +60,19 @@ export default function ContactPage() {
     }
   };
 
+  const mapEmbedUrl =
+    activeMap === "office"
+      ? siteConfig.contact.officeMapEmbedUrl
+      : siteConfig.contact.factoryMapEmbedUrl;
+  const mapExternalLink =
+    activeMap === "office"
+      ? siteConfig.contact.officeMapLink
+      : siteConfig.contact.factoryMapLink;
+  const activeAddressText =
+    activeMap === "office"
+      ? localize(siteConfig.contact.officeAddress)
+      : localize(siteConfig.contact.factoryAddress);
+
   return (
     <div className="bg-paper text-ink">
       {/* Header */}
@@ -82,37 +98,28 @@ export default function ContactPage() {
           {/* Contact Details */}
           <div className="lg:col-span-6 space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/* Phone */}
+              {/* Order Phones */}
               <div className="border border-rule bg-paper-warm/40 p-6 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <Phone className="w-5 h-5 text-vermilion" />
-                  {siteConfig.contact.phone.isPlaceholder && (
-                    <span className="font-mono text-[10px] text-ink-muted border border-rule px-2 py-0.5">
-                      {t.contactPage.placeholderTag}
-                    </span>
-                  )}
-                </div>
+                <Phone className="w-5 h-5 text-vermilion" />
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
                   {t.contactPage.phoneLabel}
                 </p>
-                <a
-                  href={siteConfig.contact.phone.href}
-                  className="block text-base font-medium text-ink hover:text-vermilion transition-colors"
-                >
-                  {siteConfig.contact.phone.value}
-                </a>
+                <div className="space-y-1">
+                  {siteConfig.contact.phones.map((p) => (
+                    <a
+                      key={p.value}
+                      href={p.href}
+                      className="block text-base font-medium text-ink hover:text-vermilion transition-colors"
+                    >
+                      {p.value}
+                    </a>
+                  ))}
+                </div>
               </div>
 
               {/* Email */}
               <div className="border border-rule bg-paper-warm/40 p-6 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <Mail className="w-5 h-5 text-vermilion" />
-                  {siteConfig.contact.email.isPlaceholder && (
-                    <span className="font-mono text-[10px] text-ink-muted border border-rule px-2 py-0.5">
-                      {t.contactPage.placeholderTag}
-                    </span>
-                  )}
-                </div>
+                <Mail className="w-5 h-5 text-vermilion" />
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
                   {t.contactPage.emailLabel}
                 </p>
@@ -122,39 +129,45 @@ export default function ContactPage() {
                 >
                   {siteConfig.contact.email.value}
                 </a>
+                <p className="text-xs text-ink-muted pt-1">
+                  {localize(siteConfig.contact.serviceArea)}
+                </p>
               </div>
 
-              {/* Address */}
+              {/* Office Address */}
               <div className="border border-rule bg-paper-warm/40 p-6 space-y-2.5 sm:col-span-2">
-                <div className="flex items-center justify-between">
-                  <MapPin className="w-5 h-5 text-vermilion" />
-                  {siteConfig.contact.address.isPlaceholder && (
-                    <span className="font-mono text-[10px] text-ink-muted border border-rule px-2 py-0.5">
-                      {t.contactPage.placeholderTag}
-                    </span>
-                  )}
+                <div className="flex items-center gap-2 text-vermilion">
+                  <Building2 className="w-5 h-5" />
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                    {t.contactPage.addressLabel}
+                  </p>
                 </div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  {t.contactPage.addressLabel}
+                <p className="text-base font-medium text-ink leading-relaxed">
+                  {localize(siteConfig.contact.officeAddress)}
                 </p>
-                <p className="text-base font-medium text-ink">
-                  {localize(siteConfig.contact.address)}
+              </div>
+
+              {/* Printing Factory Address */}
+              <div className="border border-rule bg-paper-warm/40 p-6 space-y-2.5 sm:col-span-2">
+                <div className="flex items-center gap-2 text-vermilion">
+                  <Factory className="w-5 h-5" />
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                    {t.contactPage.factoryLabel}
+                  </p>
+                </div>
+                <p className="text-base font-medium text-ink leading-relaxed">
+                  {localize(siteConfig.contact.factoryAddress)}
                 </p>
               </div>
 
               {/* Hours */}
               <div className="border border-rule bg-paper-warm/40 p-6 space-y-2.5 sm:col-span-2">
-                <div className="flex items-center justify-between">
-                  <Clock className="w-5 h-5 text-vermilion" />
-                  {siteConfig.contact.hours.isPlaceholder && (
-                    <span className="font-mono text-[10px] text-ink-muted border border-rule px-2 py-0.5">
-                      {t.contactPage.placeholderTag}
-                    </span>
-                  )}
+                <div className="flex items-center gap-2 text-vermilion">
+                  <Clock className="w-5 h-5" />
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                    {t.contactPage.hoursLabel}
+                  </p>
                 </div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  {t.contactPage.hoursLabel}
-                </p>
                 <p className="text-base font-medium text-ink">
                   {localize(siteConfig.contact.hours)}
                 </p>
@@ -303,23 +316,50 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Google Maps Integration */}
+      {/* Google Maps Integration with Office / Factory Switcher */}
       <section className="py-16 sm:py-20 bg-paper-warm/40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
                 {t.contactPage.mapTitle}
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-medium">
-                {localize(siteConfig.contact.address)}
-              </h2>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveMap("office")}
+                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
+                    activeMap === "office"
+                      ? "bg-ink text-paper border-ink"
+                      : "bg-paper text-ink-muted border-rule hover:border-ink hover:text-ink"
+                  }`}
+                >
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>{t.contactPage.mapOfficeTab}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveMap("factory")}
+                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
+                    activeMap === "factory"
+                      ? "bg-ink text-paper border-ink"
+                      : "bg-paper text-ink-muted border-rule hover:border-ink hover:text-ink"
+                  }`}
+                >
+                  <Factory className="w-3.5 h-3.5" />
+                  <span>{t.contactPage.mapFactoryTab}</span>
+                </button>
+              </div>
+              <p className="text-sm sm:text-base text-ink-soft max-w-2xl">
+                {activeAddressText}
+              </p>
             </div>
+
             <a
-              href={siteConfig.contact.googleMapsLink}
+              href={mapExternalLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink border-b border-ink pb-0.5 hover:text-vermilion hover:border-vermilion transition-colors self-start"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink border-b border-ink pb-0.5 hover:text-vermilion hover:border-vermilion transition-colors self-start lg:self-end"
             >
               <span>{t.contactPage.openInMaps}</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -328,8 +368,9 @@ export default function ContactPage() {
 
           <div className="border border-rule bg-paper p-2">
             <iframe
-              title="NOMUN PRESS Location Map"
-              src={siteConfig.contact.googleMapsEmbedUrl}
+              key={activeMap}
+              title={`NOMUN PRESS ${activeMap === "office" ? "Office" : "Factory"} Map`}
+              src={mapEmbedUrl}
               className="w-full h-[380px] sm:h-[440px] grayscale-[20%] contrast-[1.02]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

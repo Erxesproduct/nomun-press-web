@@ -86,15 +86,17 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: siteConfig.brandName,
+    name: `${siteConfig.brandName} (${siteConfig.brandNameMn})`,
     description:
-      "Professional printing and publishing services — offset printing, digital press, books, catalogues, luxury business cards, and bespoke packaging.",
+      "Printing Service & Graphic Design — offset printing, digital press, books, catalogues, luxury business cards, and bespoke packaging in Ulaanbaatar, Mongolia.",
     url: siteConfig.siteUrl,
     sameAs: [siteConfig.social.facebookUrl],
-    telephone: siteConfig.contact.phone.value,
+    telephone: "+976-8800-8419",
     email: siteConfig.contact.email.value,
+    openingHours: "Mo-Su 00:00-23:59",
     address: {
       "@type": "PostalAddress",
+      streetAddress: siteConfig.contact.officeAddress.en,
       addressLocality: "Ulaanbaatar",
       addressCountry: "MN",
     },

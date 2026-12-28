@@ -6,49 +6,74 @@ export interface LocalizedText {
 }
 
 /**
- * Centralized brand & contact configuration for NOMUN PRESS.
- * Update any field marked `isPlaceholder: true` with verified company details
- * from the NOMUN PRESS Facebook page or brand guidelines.
+ * Verified brand & contact configuration for NOMUN PRESS (Номун принт хэвлэлийн төв).
  */
 export const siteConfig = {
   brandName: "NOMUN PRESS",
-  brandNameMn: "НОМУН ПРЕСС",
+  brandNameMn: "Номун принт хэвлэлийн төв",
   tagline: {
-    en: "Printing & Publishing House",
-    mn: "Хэвлэл ба Нийтлэлийн Үйлдвэр",
+    en: "Printing Service · Graphic Design",
+    mn: "Хэвлэлийн үйлчилгээ · График дизайн",
   },
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://nomunpress.mn",
   social: {
     facebookPageId: "61578391757581",
     facebookUrl: "https://www.facebook.com/profile.php?id=61578391757581",
     messengerUrl: "https://m.me/61578391757581",
-    whatsappNumber: "+97699000000", // Replace with verified WhatsApp number
+    whatsappNumber: "+97688008419",
     whatsappEnabled: true,
-    whatsappIsPlaceholder: true,
+    whatsappIsPlaceholder: false,
   },
   contact: {
     phone: {
-      value: "+976 7700-0000",
-      href: "tel:+97677000000",
-      isPlaceholder: true,
+      value: "8800-8419",
+      href: "tel:+97688008419",
+      isPlaceholder: false,
     },
+    phones: [
+      { value: "8800-8419", href: "tel:+97688008419" },
+      { value: "9455-5001", href: "tel:+97694555001" },
+    ],
     email: {
-      value: "info@nomunpress.mn",
-      href: "mailto:info@nomunpress.mn",
-      isPlaceholder: true,
+      value: "nomunpress@gmail.com",
+      href: "mailto:nomunpress@gmail.com",
+      isPlaceholder: false,
+    },
+    officeAddress: {
+      en: "Erkhet Office (North Entrance), 9th Floor, Room 901-3, West of Wrestling Palace, 6th Khoroo, Bayanzurkh District, Ulaanbaatar",
+      mn: "БЗД 6-р хороо, Бөхийн өргөөний баруун талд, Эрхэт оффис, хойд хаалга, 9 давхар 901-3",
+      isPlaceholder: false,
+    },
+    factoryAddress: {
+      en: "Jargalan Town, Mahatma Gandhi Street, 15th Khoroo, Khan-Uul District, Ulaanbaatar",
+      mn: "ХУД 15-р хороо, Жаргалан Таун хотхон, Махатма Гандигийн гудамж",
+      isPlaceholder: false,
     },
     address: {
-      en: "Sukhbaatar District, Ulaanbaatar, Mongolia",
-      mn: "Монгол Улс, Улаанбаатар хот, Сүхбаатар дүүрэг",
-      isPlaceholder: true,
+      en: "Erkhet Office 9F 901-3, Bayanzurkh District, Ulaanbaatar, Mongolia",
+      mn: "БЗД 6-р хороо, Эрхэт оффис 9 давхар 901-3, Улаанбаатар",
+      isPlaceholder: false,
+    },
+    serviceArea: {
+      en: "Ulaanbaatar, Mongolia",
+      mn: "Улаанбаатар, Монгол Улс",
     },
     hours: {
-      en: "Mon – Fri: 09:00 – 18:00 · Sat: 10:00 – 15:00",
-      mn: "Дав – Баа: 09:00 – 18:00 · Бям: 10:00 – 15:00",
-      isPlaceholder: true,
+      en: "Always Open",
+      mn: "Өдөр бүр нээлттэй",
+      isPlaceholder: false,
     },
+    officeMapEmbedUrl:
+      "https://maps.google.com/maps?q=Erkhet+Office+Bayanzurkh+Ulaanbaatar+Mongolia&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    officeMapLink:
+      "https://maps.google.com/?q=Бөхийн+өргөө+Эрхэт+оффис+Улаанбаатар",
+    factoryMapEmbedUrl:
+      "https://maps.google.com/maps?q=Jargalan+Town+Mahatma+Gandhi+Street+Ulaanbaatar+Mongolia&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    factoryMapLink:
+      "https://maps.google.com/?q=Жаргалан+Таун+Махатма+Гандигийн+гудамж+Улаанбаатар",
     googleMapsEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d42785.39476926227!2d106.8794689!3d47.9184676!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d9692442297c949%3A0x705c224f1f009912!2sUlaanbaatar%2C%20Mongolia!5e0!3m2!1sen!2smn!4v1700000000000!5m2!1sen!2smn",
-    googleMapsLink: "https://maps.google.com/?q=Ulaanbaatar,Mongolia",
+      "https://maps.google.com/maps?q=Erkhet+Office+Bayanzurkh+Ulaanbaatar+Mongolia&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    googleMapsLink:
+      "https://maps.google.com/?q=Бөхийн+өргөө+Эрхэт+оффис+Улаанбаатар",
   },
 } as const;

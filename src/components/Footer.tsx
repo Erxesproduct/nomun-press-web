@@ -117,9 +117,17 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-paper/80">
               <li className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 mt-0.5 text-vermilion shrink-0" />
-                <a href={siteConfig.contact.phone.href} className="hover:text-paper transition-colors">
-                  {siteConfig.contact.phone.value}
-                </a>
+                <div className="flex flex-wrap gap-x-3 gap-y-1">
+                  {siteConfig.contact.phones.map((p) => (
+                    <a
+                      key={p.value}
+                      href={p.href}
+                      className="hover:text-paper transition-colors"
+                    >
+                      {p.value}
+                    </a>
+                  ))}
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 mt-0.5 text-vermilion shrink-0" />
@@ -129,7 +137,20 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 mt-0.5 text-vermilion shrink-0" />
-                <span>{localize(siteConfig.contact.address)}</span>
+                <div className="space-y-1.5 text-xs leading-relaxed text-paper/75">
+                  <p>
+                    <span className="text-paper font-medium">
+                      {t.contactPage.addressLabel}:{" "}
+                    </span>
+                    {localize(siteConfig.contact.officeAddress)}
+                  </p>
+                  <p>
+                    <span className="text-paper font-medium">
+                      {t.contactPage.factoryLabel}:{" "}
+                    </span>
+                    {localize(siteConfig.contact.factoryAddress)}
+                  </p>
+                </div>
               </li>
             </ul>
           </div>
