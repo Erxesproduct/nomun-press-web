@@ -6,17 +6,19 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Eye, MessageCircle, Layers, Award, Clock, Compass } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { services } from "@/data/services";
+import { services, PrintService } from "@/data/services";
 import { portfolioItems } from "@/data/portfolio";
 import { siteConfig } from "@/data/siteConfig";
 import { Reveal } from "@/components/Reveal";
 import { PortfolioLightbox } from "@/components/PortfolioLightbox";
 import { VideoShowcaseSection } from "@/components/VideoShowcaseSection";
 import { HorizontalRow } from "@/components/HorizontalRow";
+import { ProductDetailModal } from "@/components/ProductDetailModal";
 
 export default function HomePage() {
-  const { t, localize } = useLanguage();
+  const { locale, t, localize } = useLanguage();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<PrintService | null>(null);
 
   const featuredServices = services;
   const featuredPortfolio = portfolioItems;
@@ -174,7 +176,10 @@ export default function HomePage() {
                 key={service.id}
                 className="shrink-0 snap-start w-[85vw] sm:w-[340px] lg:w-[380px]"
               >
-                <article className="group h-full flex flex-col border border-rule bg-white shadow-[0_6px_24px_rgba(17,18,21,0.04)] hover:border-ink/40 hover:shadow-[0_14px_34px_rgba(17,18,21,0.09)] transition-all duration-300">
+                <article
+                  onClick={() => setSelectedProduct(service)}
+                  className="group h-full flex flex-col border border-rule bg-white shadow-[0_6px_24px_rgba(17,18,21,0.04)] hover:border-ink/40 hover:shadow-[0_14px_34px_rgba(17,18,21,0.09)] transition-all duration-300 cursor-pointer"
+                >
                   <div className="relative aspect-[16/10] overflow-hidden bg-paper-warm">
                     <Image
                       src={service.image}
@@ -207,13 +212,17 @@ export default function HomePage() {
                       <span className="font-mono text-ink-muted">
                         {localize(service.specs.paper)}
                       </span>
-                      <Link
-                        href={`/quote?product=${service.id}`}
-                        className="inline-flex items-center gap-1 font-medium text-ink hover:text-vermilion transition-colors"
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedProduct(service);
+                        }}
+                        className="inline-flex items-center gap-1 font-medium text-ink hover:text-vermilion transition-colors cursor-pointer"
                       >
-                        <span>{t.servicesPage.requestQuoteBtn}</span>
+                        <span>{locale === "en" ? "Order" : "Захиалах"}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
+                      </button>
                     </div>
                   </div>
                 </article>
@@ -414,6 +423,11 @@ export default function HomePage() {
         activeIndex={lightboxIndex}
         onClose={() => setLightboxIndex(null)}
         onChangeIndex={setLightboxIndex}
+      />
+
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
       />
     </div>
   );

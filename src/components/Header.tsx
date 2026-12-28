@@ -3,15 +3,17 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, Globe } from "lucide-react";
+import { Menu, X, ShoppingBag, Globe } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BrandLogo } from "./BrandLogo";
 import { useLanguage } from "@/context/LanguageContext";
+import { useOrderCart } from "@/context/OrderCartContext";
 import { siteConfig } from "@/data/siteConfig";
 
 export function Header() {
   const pathname = usePathname();
   const { locale, setLocale, t } = useLanguage();
+  const { totalItems } = useOrderCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -122,16 +124,34 @@ export function Header() {
             </div>
 
             <Link
-              href="/quote"
-              className="inline-flex items-center gap-2 bg-ink text-paper px-5 py-2.5 text-[13px] font-medium tracking-[0.04em] hover:bg-vermilion transition-colors duration-200"
+              href="/orders"
+              className="relative inline-flex items-center gap-2 bg-ink text-paper px-5 py-2.5 text-[13px] font-medium tracking-[0.04em] hover:bg-vermilion transition-colors duration-200"
             >
+              <ShoppingBag className="w-4 h-4" />
               <span>{t.nav.cta}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              {totalItems > 0 && (
+                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-vermilion text-paper font-mono text-[11px] font-semibold">
+                  {totalItems}
+                </span>
+              )}
             </Link>
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-2.5">
+          <div className="flex lg:hidden items-center gap-2">
+            <Link
+              href="/orders"
+              aria-label={t.nav.cta}
+              className="relative inline-flex items-center justify-center w-10 h-10 border border-rule bg-ink text-paper"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              {totalItems > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-vermilion text-paper font-mono text-[10px] font-semibold">
+                  {totalItems}
+                </span>
+              )}
+            </Link>
+
             <button
               type="button"
               onClick={() => setLocale(locale === "en" ? "mn" : "en")}
@@ -184,11 +204,14 @@ export function Header() {
 
               <div className="pt-5 flex flex-col gap-3">
                 <Link
-                  href="/quote"
+                  href="/orders"
                   className="w-full inline-flex items-center justify-center gap-2 bg-ink text-paper px-5 py-3.5 text-sm font-medium tracking-[0.04em]"
                 >
-                  <span>{t.nav.cta}</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>
+                    {t.nav.cta}
+                    {totalItems > 0 ? ` (${totalItems})` : ""}
+                  </span>
                 </Link>
                 <a
                   href={siteConfig.social.messengerUrl}

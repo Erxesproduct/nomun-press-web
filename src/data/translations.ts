@@ -8,9 +8,9 @@ export const translations = {
       products: "Products",
       services: "Services",
       portfolio: "Portfolio",
-      quote: "Request a Quote",
+      quote: "Orders",
       contact: "Contact",
-      cta: "Get a Quote",
+      cta: "Orders",
     },
     hero: {
       eyebrow: "Printing & Publishing Atelier · Mongolia",
@@ -164,7 +164,7 @@ export const translations = {
       title: "Selected print & packaging craft.",
       subtitle:
         "Inspect the details of paper grain, ink density, foil stamping, and structural binding. Click any piece for an interactive full-screen preview.",
-      orderSimilar: "Request Similar Print",
+      orderSimilar: "Order",
       specPaper: "Paper Stock",
       specTechnique: "Print Technique",
       specFinish: "Finishing",
@@ -280,9 +280,9 @@ export const translations = {
       products: "Бүтээгдэхүүн",
       services: "Үйлчилгээ",
       portfolio: "Бүтээлүүд",
-      quote: "Үнийн санал",
+      quote: "Захиалга",
       contact: "Холбоо барих",
-      cta: "Үнийн санал авах",
+      cta: "Захиалга",
     },
     hero: {
       eyebrow: "Хэвлэл ба Нийтлэлийн Үйлдвэр · Монгол Улс",
@@ -436,7 +436,7 @@ export const translations = {
       title: "Хэвлэл ба савлагааны онцлох ажлууд.",
       subtitle:
         "Цаасны бүтэц, өнгөний нягтрал, алтан даралт, хавтаслалтын нарийн хийцийг ойроос үзээрэй. Зураг дээр дарж томруулан харах боломжтой.",
-      orderSimilar: "Ижил төстэй хэвлэл захиалах",
+      orderSimilar: "Захиалах",
       specPaper: "Цаасны төрөл",
       specTechnique: "Хэвлэлийн арга",
       specFinish: "Өнгөлгөө",

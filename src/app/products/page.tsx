@@ -3,11 +3,12 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Play, X, Check, Phone, Truck, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Play, X, Check, Phone, Truck, MapPin, MessageCircle, ShoppingBag } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { services } from "@/data/services";
+import { services, PrintService } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
 import { Reveal } from "@/components/Reveal";
+import { ProductDetailModal } from "@/components/ProductDetailModal";
 
 type ProductFilter = "all" | "cards-ids" | "marketing" | "publishing" | "events-custom";
 
@@ -39,6 +40,7 @@ export default function ProductsPage() {
   const { locale, t, localize } = useLanguage();
   const [filter, setFilter] = useState<ProductFilter>("all");
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<PrintService | null>(null);
 
   const activeGroup = productGroups.find((g) => g.id === filter);
   const filteredProducts =
@@ -103,7 +105,14 @@ export default function ProductsPage() {
                 <Reveal key={product.id} delay={(idx % 3) * 0.05}>
                   <article className="group h-full flex flex-col border border-rule bg-paper hover:border-ink/40 transition-all duration-300">
                     {/* Media */}
-                    <div className="relative aspect-[4/3] overflow-hidden bg-paper-warm">
+                    <div
+                      onClick={() => {
+                        if (!isPlaying) setSelectedProduct(product);
+                      }}
+                      className={`relative aspect-[4/3] overflow-hidden bg-paper-warm ${
+                        !isPlaying ? "cursor-pointer" : ""
+                      }`}
+                    >
                       {isPlaying && product.video ? (
                         <div className="relative w-full h-full bg-black">
                           <video
@@ -141,7 +150,10 @@ export default function ProductsPage() {
                           {product.video && (
                             <button
                               type="button"
-                              onClick={() => setPlayingId(product.id)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setPlayingId(product.id);
+                              }}
                               className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 bg-ink/88 hover:bg-vermilion text-paper px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.1em] transition-colors cursor-pointer shadow"
                             >
                               <Play className="w-3 h-3 fill-current" />
@@ -152,8 +164,11 @@ export default function ProductsPage() {
                       )}
                     </div>
 
-                    {/* Details */}
-                    <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                    {/* Details (clickable to open Product Detail Popup) */}
+                    <div
+                      onClick={() => setSelectedProduct(product)}
+                      className="p-6 flex-1 flex flex-col justify-between gap-5 cursor-pointer"
+                    >
                       <div className="space-y-3">
                         <h2 className="font-serif text-2xl font-medium text-ink group-hover:text-vermilion transition-colors">
                           {localize(product.title)}
@@ -178,16 +193,21 @@ export default function ProductsPage() {
                         <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted">
                           <span>{localize(product.specs.paper)}</span>
                         </div>
-                        <div className="flex items-center justify-between gap-3">
-                          <Link
-                            href={`/quote?product=${product.id}`}
-                            className="flex-1 inline-flex items-center justify-center gap-1.5 bg-ink text-paper px-4 py-2.5 text-xs font-medium tracking-[0.04em] hover:bg-vermilion transition-colors"
+                        <div className="flex items-center justify-between gap-2.5">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedProduct(product);
+                            }}
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 bg-ink text-paper px-4 py-2.5 text-xs font-medium tracking-[0.04em] hover:bg-vermilion transition-colors cursor-pointer"
                           >
-                            <span>{t.servicesPage.requestQuoteBtn}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </Link>
+                            <ShoppingBag className="w-3.5 h-3.5" />
+                            <span>{locale === "en" ? "Details & Order" : "Дэлгэрэнгүй · Захиалах"}</span>
+                          </button>
                           <a
                             href={siteConfig.contact.phone.href}
+                            onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center justify-center w-10 h-10 border border-rule text-ink hover:border-ink hover:text-vermilion transition-colors"
                             aria-label="Call NOMUN PRESS"
                             title={siteConfig.contact.phone.value}
@@ -320,10 +340,10 @@ export default function ProductsPage() {
 
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              href="/quote"
+              href="/orders"
               className="inline-flex items-center gap-2 bg-ink text-paper px-7 py-3.5 text-sm font-medium hover:bg-vermilion transition-colors"
             >
-              <span>{locale === "en" ? "Place an Order / Request Quote" : "Онлайнаар захиалга өгөх"}</span>
+              <span>{locale === "en" ? "Go to Orders" : "Захиалгын хэсэг рүү орох"}</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <a
@@ -338,6 +358,11 @@ export default function ProductsPage() {
           </div>
         </div>
       </section>
+
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+      />
     </div>
   );
 }
