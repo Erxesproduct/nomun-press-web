@@ -81,6 +81,8 @@ function QuoteFormInner() {
   const [customSize, setCustomSize] = useState("");
   const [paperType, setPaperType] = useState("silk-matte");
   const [finishing, setFinishing] = useState<string[]>([]);
+  const [deliveryMethod, setDeliveryMethod] = useState<"pickup-office" | "pickup-factory" | "delivery">("pickup-office");
+  const [deliveryAddress, setDeliveryAddress] = useState("");
   const [notes, setNotes] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [dragActive, setDragActive] = useState(false);
@@ -148,6 +150,8 @@ function QuoteFormInner() {
         "paperType",
         selectedPaperObj ? selectedPaperObj[locale] : paperType
       );
+      formData.append("deliveryMethod", deliveryMethod);
+      formData.append("deliveryAddress", deliveryAddress.trim());
       formData.append("notes", notes.trim());
       formData.append("locale", locale);
 
@@ -569,6 +573,62 @@ function QuoteFormInner() {
                           <X className="w-4 h-4" />
                         </button>
                       </div>
+                    )}
+                  </div>
+
+                  {/* Delivery / Pickup Option */}
+                  <div className="space-y-3">
+                    <span className="block text-xs font-mono uppercase tracking-[0.14em] text-ink-muted">
+                      {locale === "en" ? "Delivery / Pickup" : "Хүргэлт ба Хүлээн авах хэлбэр"}
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {[
+                        {
+                          id: "pickup-office" as const,
+                          en: "Pickup · BZD Office",
+                          mn: "Оффисоос авах (БЗД)",
+                        },
+                        {
+                          id: "pickup-factory" as const,
+                          en: "Pickup · Khan-Uul Factory",
+                          mn: "Үйлдвэрээс авах (ХУД)",
+                        },
+                        {
+                          id: "delivery" as const,
+                          en: "Delivery (Ulaanbaatar)",
+                          mn: "Хүргэлтээр авах (УБ)",
+                        },
+                      ].map((opt) => {
+                        const active = deliveryMethod === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setDeliveryMethod(opt.id)}
+                            aria-pressed={active}
+                            className={`px-3.5 py-2.5 text-xs font-medium border text-left transition-colors cursor-pointer ${
+                              active
+                                ? "bg-ink text-paper border-ink"
+                                : "bg-paper text-ink-soft border-rule hover:border-ink"
+                            }`}
+                          >
+                            {opt[locale]}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {deliveryMethod === "delivery" && (
+                      <input
+                        type="text"
+                        value={deliveryAddress}
+                        onChange={(e) => setDeliveryAddress(e.target.value)}
+                        placeholder={
+                          locale === "en"
+                            ? "Enter your Ulaanbaatar delivery address..."
+                            : "Хүргүүлэх хаягаа бичнэ үү (дүүрэг, хороо, байр)..."
+                        }
+                        className="w-full border border-rule bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink-muted/50 focus:border-ink"
+                      />
                     )}
                   </div>
 

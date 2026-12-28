@@ -33,6 +33,8 @@ interface QuoteRecord {
   size: string;
   paperType: string;
   finishing: string[];
+  deliveryMethod: string;
+  deliveryAddress: string;
   notes: string;
   locale: string;
   attachment: {
@@ -64,6 +66,8 @@ export async function POST(request: NextRequest) {
     const quantity = String(formData.get("quantity") || "").trim();
     const size = String(formData.get("size") || "").trim();
     const paperType = String(formData.get("paperType") || "").trim();
+    const deliveryMethod = String(formData.get("deliveryMethod") || "pickup-office").trim();
+    const deliveryAddress = String(formData.get("deliveryAddress") || "").trim();
     const notes = String(formData.get("notes") || "").trim();
     const locale = String(formData.get("locale") || "en").trim();
 
@@ -143,6 +147,8 @@ export async function POST(request: NextRequest) {
       size,
       paperType,
       finishing,
+      deliveryMethod,
+      deliveryAddress,
       notes,
       locale,
       attachment,

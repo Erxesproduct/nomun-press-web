@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Play, X, Check, Phone } from "lucide-react";
+import { ArrowUpRight, Play, X, Check, Phone, Truck, MapPin, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
@@ -201,6 +201,140 @@ export default function ProductsPage() {
                 </Reveal>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* How to Order & Delivery Guide */}
+      <section className="py-16 sm:py-24 border-t border-rule bg-warm-tint">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
+          <Reveal>
+            <div className="max-w-2xl space-y-3">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
+                {locale === "en" ? "How to Order & Delivery" : "Захиалга өгөх заавар ба Хүргэлт"}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-5xl font-medium leading-[1.1]">
+                {locale === "en"
+                  ? "4 simple steps from idea to delivery."
+                  : "Хэвлэлийн захиалга өгөх 4 энгийн алхам."}
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                num: "01",
+                enTitle: "Share Order Details",
+                mnTitle: "Мэдээлэл солилцох",
+                enDesc:
+                  "Choose your product, quantity, and size via our online order form, Messenger, or by calling 8800-8419 / 9455-5001.",
+                mnDesc:
+                  "Хэвлэлийн захиалгын дэлгэрэнгүй мэдээлэл (төрөл, тоо ширхэг, хэмжээ)-ээ веб, Messenger эсвэл 8800-8419, 9455-5001 утсаар өгнө.",
+              },
+              {
+                num: "02",
+                enTitle: "Send Artwork for Check",
+                mnTitle: "Эх бэлтгэл шалгуулах",
+                enDesc:
+                  "Upload your file directly on our quote page or email nomunpress@gmail.com for pre-press inspection.",
+                mnDesc:
+                  "Эх бэлтгэл болон мэдээллээ вебээр хавсаргах эсвэл nomunpress@gmail.com и-мэйлээр явуулж шалгуулна.",
+              },
+              {
+                num: "03",
+                enTitle: "Approve Your Design",
+                mnTitle: "Загвараа баталгаажуулах",
+                enDesc:
+                  "Need design help? Our graphic designers prepare the layout and send a proof for your final approval.",
+                mnDesc:
+                  "Эхээ бэлтгүүлж, хэвлэлийн өмнөх загвараа шалган эцсийн байдлаар баталгаажуулна.",
+              },
+              {
+                num: "04",
+                enTitle: "Confirm & Receive",
+                mnTitle: "Төлбөр төлж баталгаажуулах",
+                enDesc:
+                  "Complete payment to start printing, then pick up at our office/factory or request delivery in Ulaanbaatar.",
+                mnDesc:
+                  "Төлбөр төлж захиалгаа баталгаажуулснаар хэвлэл эхэлж, оффисоос авах эсвэл хүргэлтээр хүлээн авна.",
+              },
+            ].map((step) => (
+              <div
+                key={step.num}
+                className="bg-white border border-rule p-6 space-y-3 shadow-[0_6px_20px_rgba(17,18,21,0.04)]"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 bg-ink text-paper font-mono text-xs font-medium">
+                  {step.num}
+                </span>
+                <h3 className="font-serif text-xl font-medium text-ink">
+                  {locale === "en" ? step.enTitle : step.mnTitle}
+                </h3>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  {locale === "en" ? step.enDesc : step.mnDesc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Delivery & Pickup Options */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white border border-rule p-6 sm:p-8 flex items-start gap-4">
+              <div className="inline-flex items-center justify-center w-11 h-11 bg-paper-warm border border-rule text-vermilion shrink-0">
+                <Truck className="w-5 h-5" />
+              </div>
+              <div className="space-y-2">
+                <h3 className="font-serif text-2xl font-medium text-ink">
+                  {locale === "en" ? "Delivery in Ulaanbaatar" : "Улаанбаатар хот доторх хүргэлт"}
+                </h3>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  {locale === "en"
+                    ? "Select 'Delivery' in our online order form and enter your address. Delivery timing and fee are confirmed with your order by our team."
+                    : "Онлайн захиалгын маягт дээр 'Хүргэлтээр авах' сонголтыг хийж хаягаа оруулна уу. Хүргэлтийн хугацаа болон нөхцөлийг захиалга баталгаажуулах үед тохирно."}
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border border-rule p-6 sm:p-8 flex items-start gap-4">
+              <div className="inline-flex items-center justify-center w-11 h-11 bg-paper-warm border border-rule text-vermilion shrink-0">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div className="space-y-2">
+                <h3 className="font-serif text-2xl font-medium text-ink">
+                  {locale === "en" ? "Office & Factory Pickup" : "Оффис болон Үйлдвэрээс авах"}
+                </h3>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  <strong className="text-ink">
+                    {locale === "en" ? "Office: " : "Оффис: "}
+                  </strong>
+                  {localize(siteConfig.contact.officeAddress)}
+                  <br />
+                  <strong className="text-ink">
+                    {locale === "en" ? "Factory: " : "Үйлдвэр: "}
+                  </strong>
+                  {localize(siteConfig.contact.factoryAddress)}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/quote"
+              className="inline-flex items-center gap-2 bg-ink text-paper px-7 py-3.5 text-sm font-medium hover:bg-vermilion transition-colors"
+            >
+              <span>{locale === "en" ? "Place an Order / Request Quote" : "Онлайнаар захиалга өгөх"}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={siteConfig.social.messengerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-ink bg-white text-ink px-7 py-3.5 text-sm font-medium hover:bg-ink hover:text-paper transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>{locale === "en" ? "Order via Messenger" : "Messenger-ээр захиалах"}</span>
+            </a>
           </div>
         </div>
       </section>

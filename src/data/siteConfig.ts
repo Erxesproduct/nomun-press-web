@@ -46,7 +46,7 @@ export const siteConfig = {
     },
     factoryAddress: {
       en: "Jargalan Town, Mahatma Gandhi Street, 15th Khoroo, Khan-Uul District, Ulaanbaatar",
-      mn: "ХУД 15-р хороо, Жаргалан Таун хотхон, Махатма Гандигийн гудамж",
+      mn: "ХУД Жаргалан 15-р хороо, Жаргалан Таун хотхон, Махатма Гандигийн гудамж",
       isPlaceholder: false,
     },
     address: {

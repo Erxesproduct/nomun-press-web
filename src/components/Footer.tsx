@@ -21,7 +21,11 @@ export function Footer() {
             <BrandLogo
               variant="light"
               showSubtitle
-              subtitle={locale === "en" ? "PRINTING & PUBLISHING" : "ХЭВЛЭЛ · НИЙТЛЭЛ"}
+              subtitle={
+                locale === "en"
+                  ? "PRINTING SERVICE · GRAPHIC DESIGN"
+                  : "НОМУН ПРИНТ ХЭВЛЭЛИЙН ТӨВ"
+              }
             />
             <p className="text-sm leading-relaxed text-paper/70 max-w-sm">
               {t.footer.description}
@@ -173,7 +177,7 @@ export function Footer() {
               <span className="w-2 h-2 rounded-full bg-amber-400/80" />
               <span className="w-2 h-2 rounded-full bg-paper/80" />
             </span>
-            <span>CMYK · ISO 12647</span>
+            <span>PREMIUM PRINTING · FLAWLESS EXECUTION</span>
           </div>
         </div>
       </div>
