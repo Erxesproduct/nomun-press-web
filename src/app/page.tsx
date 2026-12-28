@@ -12,14 +12,14 @@ import { siteConfig } from "@/data/siteConfig";
 import { Reveal } from "@/components/Reveal";
 import { PortfolioLightbox } from "@/components/PortfolioLightbox";
 import { VideoShowcaseSection } from "@/components/VideoShowcaseSection";
-import { FacebookFeedSection } from "@/components/FacebookFeedSection";
+import { HorizontalRow } from "@/components/HorizontalRow";
 
 export default function HomePage() {
   const { t, localize } = useLanguage();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const featuredServices = services.slice(0, 6);
-  const featuredPortfolio = portfolioItems.slice(0, 4);
+  const featuredServices = services;
+  const featuredPortfolio = portfolioItems;
   const trustIcons = [Compass, Layers, Clock, Award];
 
   return (
@@ -100,20 +100,19 @@ export default function HomePage() {
               transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6"
             >
-              <div className="crop-frame bg-paper-warm p-2.5 sm:p-3.5 border border-rule shadow-[0_24px_60px_rgba(20,20,19,0.08)]">
+              <div className="crop-frame bg-white p-2.5 sm:p-3.5 border border-rule shadow-[0_24px_60px_rgba(17,18,21,0.12)]">
                 <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden bg-ink">
-                  <video
-                    src="/videos/fb/reel-first-impression.mp4"
-                    poster="/images/fb/cover.jpg"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="absolute inset-0 w-full h-full object-cover"
+                  <Image
+                    src="/images/fb/cover.jpg"
+                    alt="NOMUN PRESS — Номун принт хэвлэлийн төв"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
                   />
                   {/* Subtle editorial registration caption overlay */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-ink/78 backdrop-blur-sm text-paper px-3.5 py-2 text-[11px] font-mono tracking-[0.12em]">
-                    <span>NOMUN PRESS · OFFICIAL STUDIO REEL</span>
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-ink/80 backdrop-blur-sm text-paper px-3.5 py-2 text-[11px] font-mono tracking-[0.12em]">
+                    <span>NOMUN PRESS · ULAANBAATAR</span>
                     <a href="#videos" className="text-brass hover:text-paper transition-colors">
                       8 REELS ↗
                     </a>
@@ -142,11 +141,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== FEATURED SERVICES ==================== */}
-      <section className="py-20 sm:py-28 border-b border-rule">
+      {/* ==================== FEATURED SERVICES (1-ROW CAROUSEL) ==================== */}
+      <section className="py-20 sm:py-28 border-b border-rule bg-warm-tint">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl space-y-3">
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
                   {t.home.servicesEyebrow}
@@ -160,7 +159,7 @@ export default function HomePage() {
               </div>
 
               <Link
-                href="/services"
+                href="/products"
                 className="inline-flex items-center gap-2 text-sm font-medium text-ink border-b border-ink pb-1 hover:text-vermilion hover:border-vermilion transition-colors self-start lg:self-end"
               >
                 <span>{t.home.viewAllServices}</span>
@@ -169,19 +168,22 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredServices.map((service, idx) => (
-              <Reveal key={service.id} delay={idx * 0.05}>
-                <article className="group h-full flex flex-col border border-rule bg-paper hover:border-ink/40 transition-all duration-300">
+          <HorizontalRow variant="light" ariaLabel="NOMUN PRESS Products and Services">
+            {featuredServices.map((service) => (
+              <div
+                key={service.id}
+                className="shrink-0 snap-start w-[85vw] sm:w-[340px] lg:w-[380px]"
+              >
+                <article className="group h-full flex flex-col border border-rule bg-white shadow-[0_6px_24px_rgba(17,18,21,0.04)] hover:border-ink/40 hover:shadow-[0_14px_34px_rgba(17,18,21,0.09)] transition-all duration-300">
                   <div className="relative aspect-[16/10] overflow-hidden bg-paper-warm">
                     <Image
                       src={service.image}
                       alt={localize(service.title)}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 768px) 85vw, 380px"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <span className="absolute top-3 left-3 bg-paper/92 px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
+                    <span className="absolute top-3 left-3 bg-white/95 px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
                       {service.code}
                     </span>
                     {!service.confirmed && (
@@ -215,14 +217,14 @@ export default function HomePage() {
                     </div>
                   </div>
                 </article>
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </HorizontalRow>
         </div>
       </section>
 
       {/* ==================== EDITORIAL PROCESS ==================== */}
-      <section className="py-20 sm:py-28 bg-ink text-paper">
+      <section className="py-20 sm:py-28 bg-dark-studio text-paper">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16">
@@ -266,11 +268,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== PORTFOLIO PREVIEW ==================== */}
-      <section className="py-20 sm:py-28 border-b border-rule bg-paper-warm/45">
+      {/* ==================== PORTFOLIO PREVIEW (1-ROW CAROUSEL) ==================== */}
+      <section className="py-20 sm:py-28 border-b border-rule bg-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl space-y-3">
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
                   {t.home.portfolioEyebrow}
@@ -292,30 +294,33 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <HorizontalRow variant="light" ariaLabel="NOMUN PRESS Selected Works">
             {featuredPortfolio.map((item, index) => (
-              <Reveal key={item.id} delay={index * 0.07}>
+              <div
+                key={item.id}
+                className="shrink-0 snap-start w-[85vw] sm:w-[360px] lg:w-[410px]"
+              >
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(index)}
-                  className="group w-full text-left bg-paper border border-rule overflow-hidden hover:border-ink/40 transition-all cursor-pointer"
+                  className="group w-full h-full flex flex-col text-left bg-white border border-rule shadow-[0_6px_24px_rgba(17,18,21,0.04)] overflow-hidden hover:border-ink/40 hover:shadow-[0_14px_34px_rgba(17,18,21,0.09)] transition-all cursor-pointer"
                 >
-                  <div className="relative aspect-[16/11] overflow-hidden bg-paper-warm">
+                  <div className="relative aspect-[16/11] w-full overflow-hidden bg-paper-warm">
                     <Image
                       src={item.image}
                       alt={localize(item.title)}
                       fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 85vw, 410px"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/25 transition-colors duration-300 flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-2 bg-paper text-ink px-4 py-2 text-xs font-medium tracking-[0.06em]">
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-2 bg-white text-ink px-4 py-2 text-xs font-medium tracking-[0.06em]">
                         <Eye className="w-3.5 h-3.5" />
                         <span>Preview</span>
                       </span>
                     </div>
                   </div>
-                  <div className="p-6 flex items-start justify-between gap-4">
+                  <div className="p-6 flex-1 flex items-start justify-between gap-4">
                     <div>
                       <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-muted">
                         {item.specs.paper}
@@ -327,14 +332,14 @@ export default function HomePage() {
                     <ArrowUpRight className="w-5 h-5 text-ink-muted group-hover:text-vermilion shrink-0 mt-1 transition-colors" />
                   </div>
                 </button>
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </HorizontalRow>
         </div>
       </section>
 
       {/* ==================== WHY NOMUN PRESS ==================== */}
-      <section className="py-20 sm:py-28 border-b border-rule">
+      <section className="py-20 sm:py-28 border-b border-rule bg-warm-tint">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <div className="max-w-2xl space-y-3 mb-14">
@@ -347,13 +352,13 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {t.home.trustItems.map((item, idx) => {
               const Icon = trustIcons[idx % trustIcons.length];
               return (
                 <Reveal key={item.title} delay={idx * 0.06}>
-                  <div className="p-6 border border-rule bg-paper-warm/40 h-full space-y-4">
-                    <div className="inline-flex items-center justify-center w-10 h-10 border border-rule bg-paper text-vermilion">
+                  <div className="p-6 border border-rule bg-white shadow-[0_6px_20px_rgba(17,18,21,0.04)] h-full space-y-4">
+                    <div className="inline-flex items-center justify-center w-10 h-10 border border-rule bg-paper-warm text-vermilion">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="font-serif text-xl font-medium text-ink">{item.title}</h3>
@@ -369,11 +374,8 @@ export default function HomePage() {
       {/* ==================== PRODUCTION VIDEOS / REELS ==================== */}
       <VideoShowcaseSection />
 
-      {/* ==================== LIVE FACEBOOK FEED ==================== */}
-      <FacebookFeedSection />
-
       {/* ==================== CTA BANNER ==================== */}
-      <section className="py-20 sm:py-24 bg-paper-warm">
+      <section className="py-20 sm:py-24 bg-editorial-grid border-t border-rule">
         <div className="mx-auto max-w-5xl px-5 sm:px-8 text-center">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">

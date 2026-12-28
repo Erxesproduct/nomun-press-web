@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Play, ExternalLink, Eye, Volume2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "./Reveal";
+import { HorizontalRow } from "./HorizontalRow";
 
 export interface PressVideo {
   id: string;
@@ -154,7 +155,7 @@ export function VideoShowcaseSection() {
   return (
     <section
       id="videos"
-      className="py-20 sm:py-28 bg-ink text-paper border-b border-ink-soft scroll-mt-20"
+      className="py-20 sm:py-28 bg-dark-studio text-paper border-b border-ink-soft scroll-mt-20"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
@@ -190,13 +191,16 @@ export function VideoShowcaseSection() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {pressVideos.map((video, idx) => {
+        <HorizontalRow variant="dark" ariaLabel="NOMUN PRESS Facebook Reels">
+          {pressVideos.map((video) => {
             const isPlaying = playingId === video.id;
 
             return (
-              <Reveal key={video.id} delay={(idx % 4) * 0.06}>
-                <article className="border border-paper/15 bg-ink-soft/40 overflow-hidden flex flex-col h-full">
+              <div
+                key={video.id}
+                className="shrink-0 snap-start w-[82vw] sm:w-[300px] lg:w-[292px]"
+              >
+                <article className="border border-paper/15 bg-ink-soft/55 overflow-hidden flex flex-col h-full">
                   <div className="relative aspect-[9/14] w-full bg-black overflow-hidden">
                     {isPlaying ? (
                       <video
@@ -286,10 +290,10 @@ export function VideoShowcaseSection() {
                     </div>
                   </div>
                 </article>
-              </Reveal>
+              </div>
             );
           })}
-        </div>
+        </HorizontalRow>
       </div>
     </section>
   );
