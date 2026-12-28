@@ -39,28 +39,36 @@
   }
 }
 
-/* Luminous warm studio editorial backdrop */
+/* Luminous vibrant studio editorial backdrop */
 .bg-editorial-grid {
   background-color: #ffffff;
   background-image:
-    radial-gradient(circle at 88% 12%, rgba(209, 59, 39, 0.085) 0%, transparent 42%),
-    radial-gradient(circle at 10% 88%, rgba(196, 150, 63, 0.11) 0%, transparent 46%),
-    linear-gradient(to right, rgba(17, 18, 21, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 18, 21, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    radial-gradient(ellipse 60% 55% at 90% 10%, rgba(37, 99, 235, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 8% 85%, rgba(209, 59, 39, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 40% at 50% 0%, rgba(196, 150, 63, 0.1) 0%, transparent 60%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
-/* Rich dark press-floor studio backdrop */
+/* Rich midnight-cobalt studio backdrop for dark sections */
 .bg-dark-studio {
-  background-color: #111215;
+  background-color: #0d1b3e;
   background-image:
-    radial-gradient(circle at 14% 18%, rgba(209, 59, 39, 0.14) 0%, transparent 42%),
-    radial-gradient(circle at 86% 82%, rgba(196, 150, 63, 0.12) 0%, transparent 45%);
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(37, 99, 235, 0.36) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 55% at 88% 82%, rgba(209, 59, 39, 0.22) 0%, transparent 58%),
+    radial-gradient(ellipse 45% 45% at 62% 18%, rgba(196, 150, 63, 0.16) 0%, transparent 55%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(135deg, #0b1633 0%, #12285c 50%, #09132b 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 100% 100%;
 }
 
-/* Soft tinted alternating light band */
+/* Crisp luminous alternating light band */
 .bg-warm-tint {
-  background: linear-gradient(180deg, #faf6ef 0%, #f5efe4 100%);
+  background:
+    radial-gradient(circle at 95% 15%, rgba(37, 99, 235, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 5% 90%, rgba(196, 150, 63, 0.07) 0%, transparent 45%),
+    linear-gradient(180deg, #f6f8fc 0%, #eef2f9 100%);
 }
 
 /* Hide scrollbar for clean horizontal carousels */

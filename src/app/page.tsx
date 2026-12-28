@@ -236,40 +236,27 @@ export default function HomePage() {
       <section className="py-20 sm:py-28 bg-dark-studio text-paper">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16">
-              <div className="lg:col-span-7 space-y-3">
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-vermilion">
-                  {t.home.processEyebrow}
-                </p>
-                <h2 className="font-serif text-3xl sm:text-5xl font-medium leading-[1.1] tracking-[-0.015em]">
-                  {t.home.processTitle}
-                </h2>
-              </div>
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[3/2] overflow-hidden border border-paper/15 bg-white">
-                  <Image
-                    src="/images/fb/cover.jpg"
-                    alt="NOMUN PRESS — Номун принт хэвлэлийн төв"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-contain"
-                  />
-                </div>
-              </div>
+            <div className="max-w-3xl space-y-3 mb-14">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-brass">
+                {t.home.processEyebrow}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-5xl font-medium leading-[1.1] tracking-[-0.015em]">
+                {t.home.processTitle}
+              </h2>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {t.home.processSteps.map((step, idx) => (
               <Reveal key={step.num} delay={idx * 0.08}>
-                <div className="border-t border-paper/20 pt-6 space-y-3">
-                  <span className="font-mono text-xs tracking-[0.2em] text-brass">
+                <div className="h-full border border-white/14 bg-white/[0.06] backdrop-blur-sm p-7 space-y-4 hover:bg-white/[0.1] hover:border-brass/50 transition-all duration-300">
+                  <span className="inline-flex items-center justify-center w-9 h-9 bg-vermilion/90 text-paper font-mono text-xs font-semibold tracking-[0.14em]">
                     {step.num}
                   </span>
-                  <h3 className="font-serif text-xl font-medium text-paper">
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-paper">
                     {step.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-paper/68">{step.desc}</p>
+                  <p className="text-sm leading-relaxed text-paper/75">{step.desc}</p>
                 </div>
               </Reveal>
             ))}
