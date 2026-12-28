@@ -21,7 +21,7 @@ import { useLanguage } from "@/context/LanguageContext";
 export interface ProductPopupData {
   id: string;
   code?: string;
-  image: string;
+  image?: string;
   video?: string;
   title: LocalizedText;
   description: LocalizedText;
@@ -99,9 +99,9 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               <X className="w-5 h-5" />
             </button>
 
-            {/* Left Example Image / Video Panel */}
-            <div className="relative lg:w-[44%] min-h-[300px] sm:min-h-[420px] bg-paper-warm shrink-0">
-              {showVideo && product.video ? (
+            {/* Left Example Image / Video / Print Blueprint Panel */}
+            <div className="relative lg:w-[44%] min-h-[300px] sm:min-h-[420px] bg-[#F6F3EC] shrink-0">
+              {(showVideo || !product.image) && product.video ? (
                 <div className="relative w-full h-full min-h-[300px] sm:min-h-[420px] bg-black">
                   <video
                     src={product.video}
@@ -111,15 +111,17 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                     playsInline
                     className="absolute inset-0 w-full h-full object-contain bg-black"
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowVideo(false)}
-                    className="absolute bottom-4 left-4 bg-ink/90 text-paper px-4 py-2 text-xs font-mono uppercase tracking-[0.1em] hover:bg-vermilion transition-colors cursor-pointer"
-                  >
-                    {locale === "en" ? "Show Example Photo" : "Жишээ зураг үзэх"}
-                  </button>
+                  {product.image && (
+                    <button
+                      type="button"
+                      onClick={() => setShowVideo(false)}
+                      className="absolute bottom-4 left-4 bg-ink/90 text-paper px-4 py-2 text-xs font-mono uppercase tracking-[0.1em] hover:bg-vermilion transition-colors cursor-pointer"
+                    >
+                      {locale === "en" ? "Show Example Photo" : "Жишээ зураг үзэх"}
+                    </button>
+                  )}
                 </div>
-              ) : (
+              ) : product.image ? (
                 <>
                   <Image
                     src={product.image}
@@ -147,6 +149,45 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                     </button>
                   )}
                 </>
+              ) : (
+                /* Clean Print Specification Blueprint Card (when no dedicated photo exists yet) */
+                <div className="relative w-full h-full min-h-[300px] sm:min-h-[420px] bg-dark-studio text-paper p-8 flex flex-col justify-between">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-brass">
+                      NOMUN PRESS · SPEC {product.code || "00"}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5" aria-hidden="true">
+                      <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                      <span className="w-2 h-2 rounded-full bg-pink-500" />
+                      <span className="w-2 h-2 rounded-full bg-amber-400" />
+                      <span className="w-2 h-2 rounded-full bg-white" />
+                    </span>
+                  </div>
+
+                  {/* Visual Dimension Blueprint Box */}
+                  <div className="my-6 border border-dashed border-paper/35 bg-white/[0.05] p-6 sm:p-8 text-center space-y-3 relative">
+                    <span className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-brass" />
+                    <span className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-brass" />
+                    <span className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-brass" />
+                    <span className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-brass" />
+                    <Ruler className="w-7 h-7 text-brass mx-auto" />
+                    <p className="font-serif text-2xl font-medium text-paper">
+                      {localize(product.title)}
+                    </p>
+                    <p className="font-mono text-xs sm:text-sm text-brass">
+                      {localize(product.specs.standardSize)}
+                    </p>
+                    <p className="font-mono text-[11px] text-paper/65">
+                      300 DPI · CMYK · 3mm Bleed
+                    </p>
+                  </div>
+
+                  <p className="text-xs text-paper/70 leading-relaxed">
+                    {locale === "en"
+                      ? "Physical paper & print samples are available at our Bayanzurkh Office (Erkhet Office 9F 901-3) or via Messenger."
+                      : "Бодит цаас болон хэвлэлийн дээжийг БЗД Эрхэт оффис (901-3) эсвэл Messenger-ээр авч үзэх боломжтой."}
+                  </p>
+                </div>
               )}
             </div>
 

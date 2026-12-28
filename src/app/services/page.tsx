@@ -13,7 +13,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "books",
     code: "01",
-    image: "/images/real/reel-02.jpg",
     video: "/videos/fb/reel-photobook.mp4",
     title: { en: "Books & Booklets", mn: "Ном товхимол" },
     description: {
@@ -35,7 +34,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "invitations",
     code: "02",
-    image: "/images/fb/business-cards-2.jpg",
     title: { en: "Invitations", mn: "Урилга" },
     description: {
       en: "Wedding, corporate gala, and VIP event invitations printed on textured pearl or cotton stocks with matching envelopes and metallic foil.",
@@ -56,7 +54,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "flyers",
     code: "03",
-    image: "/images/fb/standing-banner-2.jpg",
     video: "/videos/fb/reel-brochures.mp4",
     title: { en: "Flyers & Leaflets", mn: "Тараах материал" },
     description: {
@@ -100,8 +97,7 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "profiles",
     code: "05",
-    image: "/images/fb/card-holder-2.jpg",
-    video: "/videos/fb/reel-first-impression.mp4",
+    video: "/videos/fb/reel-brochures.mp4",
     title: { en: "Company Profiles", mn: "Танилцуулга" },
     description: {
       en: "Executive corporate profiles and pitch brochures engineered to impress partners, tenders, and investors.",
@@ -122,7 +118,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "magazines",
     code: "06",
-    image: "/images/real/reel-02.jpg",
     title: { en: "Magazines", mn: "Сэтгүүл" },
     description: {
       en: "Editorial magazines with accurate skin-tone and photography color reproduction on silk-coated art stocks.",
@@ -143,7 +138,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "reports",
     code: "07",
-    image: "/images/fb/cover.jpg",
     title: { en: "Annual Reports", mn: "Тайлан" },
     description: {
       en: "Executive annual, audit, and financial reports with crisp charts, clean typography, and durable binding.",
@@ -164,7 +158,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "folders",
     code: "08",
-    image: "/images/fb/business-cards-3.jpg",
     title: { en: "Pocket Folders", mn: "Карматай хавтас" },
     description: {
       en: "Branded corporate presentation folders with glued or interlocking pockets and integrated business card slits.",
@@ -185,7 +178,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "stationery",
     code: "09",
-    image: "/images/fb/order-guide-1.jpg",
     title: { en: "Letterheads & Envelopes", mn: "Бланк, дугтуй" },
     description: {
       en: "Official company letterheads and matching corporate envelopes printed with crisp, printer-safe inks.",
@@ -206,7 +198,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "boxes",
     code: "10",
-    image: "/images/fb/cover.jpg",
     title: { en: "Packaging Boxes", mn: "Хайрцаг" },
     description: {
       en: "Custom retail cartons, rigid gift boxes, and branded sleeves engineered to protect and elevate your products.",
@@ -227,7 +218,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "calendars",
     code: "11",
-    image: "/images/real/reel-01.jpg",
     video: "/videos/fb/reel-promo.mp4",
     title: { en: "Wall & Desk Calendars", mn: "Ханын ба ширээний хуанли" },
     description: {
@@ -249,7 +239,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "greeting-cards",
     code: "12",
-    image: "/images/fb/business-cards-4.jpg",
     title: { en: "Greeting Cards", mn: "Мэндчилгээ" },
     description: {
       en: "Holiday, New Year, Tsagaan Sar, Naadam, and corporate greeting cards with crisp creasing and foil accents.",
@@ -270,7 +259,7 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "catalogues",
     code: "13",
-    image: "/images/fb/standing-banner-3.jpg",
+    video: "/videos/fb/reel-brochures.mp4",
     title: { en: "Catalogues", mn: "Каталоги" },
     description: {
       en: "Product catalogues and seasonal lookbooks printed with true-to-life color accuracy and durable binding.",
@@ -312,7 +301,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "paper-bags",
     code: "15",
-    image: "/images/fb/cover.jpg",
     title: { en: "Paper Shopping Bags", mn: "Цаасан тор" },
     description: {
       en: "Custom-printed boutique and corporate paper shopping bags with reinforced bottoms and woven handles.",
@@ -333,7 +321,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "stickers",
     code: "16",
-    image: "/images/fb/standing-banner-4.jpg",
     title: { en: "Forms, Stickers & Labels", mn: "Маягт, шошго" },
     description: {
       en: "Custom contour-cut product labels, waterproof vinyl stickers, and multi-part NCR invoice forms.",
@@ -354,7 +341,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "tickets-wristbands",
     code: "17",
-    image: "/images/fb/lanyards-4.jpg",
     video: "/videos/fb/reel-wristbands.mp4",
     title: { en: "Event Tickets & Wristbands", mn: "Тасалбар, такс" },
     description: {
@@ -398,7 +384,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "diplomas",
     code: "19",
-    image: "/images/fb/card-holder-1.jpg",
     title: { en: "Diplomas & Montage", mn: "Диплом, монтаж" },
     description: {
       en: "Graduation diplomas, official certificates, and luxury hardcover school & university montage albums.",
@@ -419,7 +404,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "photobooks",
     code: "20",
-    image: "/images/real/reel-02.jpg",
     video: "/videos/fb/reel-photobook.mp4",
     title: { en: "Photobooks & Albums", mn: "Photobook, албум" },
     description: {
