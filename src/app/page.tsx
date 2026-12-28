@@ -11,6 +11,7 @@ import { portfolioItems } from "@/data/portfolio";
 import { siteConfig } from "@/data/siteConfig";
 import { Reveal } from "@/components/Reveal";
 import { PortfolioLightbox } from "@/components/PortfolioLightbox";
+import { FacebookFeedSection } from "@/components/FacebookFeedSection";
 
 export default function HomePage() {
   const { t, localize } = useLanguage();
@@ -360,6 +361,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ==================== LIVE FACEBOOK FEED ==================== */}
+      <FacebookFeedSection />
 
       {/* ==================== CTA BANNER ==================== */}
       <section className="py-20 sm:py-24 bg-paper-warm">
