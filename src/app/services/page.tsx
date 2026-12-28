@@ -13,7 +13,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "books",
     code: "01",
-    video: "/videos/fb/reel-photobook.mp4",
     title: { en: "Books & Booklets", mn: "Ном товхимол" },
     description: {
       en: "Full book & booklet publishing from layout proofing and archival paper selection to hardcover or softcover PUR binding.",
@@ -54,7 +53,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "flyers",
     code: "03",
-    video: "/videos/fb/reel-brochures.mp4",
     title: { en: "Flyers & Leaflets", mn: "Тараах материал" },
     description: {
       en: "High-saturation promotional flyers and folded leaflets designed for retail launches, exhibitions, and direct campaigns.",
@@ -76,7 +74,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
     id: "business-cards",
     code: "04",
     image: "/images/fb/business-cards-1.jpg",
-    video: "/videos/fb/reel-online-cards.mp4",
     title: { en: "Business Cards", mn: "Нэрийн хуудас" },
     description: {
       en: "Complete graphic design and precision-slit business cards. Every order of 200+ cards includes a complimentary desktop business card holder.",
@@ -97,7 +94,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "profiles",
     code: "05",
-    video: "/videos/fb/reel-brochures.mp4",
     title: { en: "Company Profiles", mn: "Танилцуулга" },
     description: {
       en: "Executive corporate profiles and pitch brochures engineered to impress partners, tenders, and investors.",
@@ -218,7 +214,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "calendars",
     code: "11",
-    video: "/videos/fb/reel-promo.mp4",
     title: { en: "Wall & Desk Calendars", mn: "Ханын ба ширээний хуанли" },
     description: {
       en: "Branded executive desk tent calendars and wall calendars featuring Mongolian & international holiday layouts.",
@@ -259,7 +254,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "catalogues",
     code: "13",
-    video: "/videos/fb/reel-brochures.mp4",
     title: { en: "Catalogues", mn: "Каталоги" },
     description: {
       en: "Product catalogues and seasonal lookbooks printed with true-to-life color accuracy and durable binding.",
@@ -341,7 +335,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "tickets-wristbands",
     code: "17",
-    video: "/videos/fb/reel-wristbands.mp4",
     title: { en: "Event Tickets & Wristbands", mn: "Тасалбар, такс" },
     description: {
       en: "Custom-branded fabric & tear-resistant paper wristbands (такс) and numbered admission tickets for concerts, festivals, and VIP events.",
@@ -363,7 +356,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
     id: "id-lanyards",
     code: "18",
     image: "/images/fb/lanyards-1.jpg",
-    video: "/videos/fb/reel-lanyards.mp4",
     title: { en: "ID Cards & Lanyards", mn: "Үнэмлэх, карт, оосор" },
     description: {
       en: "Durable PVC employee ID cards, event badges, and custom full-color double-sided sublimation printed lanyards.",
@@ -404,7 +396,6 @@ const ALL_20_SOLUTIONS: ProductPopupData[] = [
   {
     id: "photobooks",
     code: "20",
-    video: "/videos/fb/reel-photobook.mp4",
     title: { en: "Photobooks & Albums", mn: "Photobook, албум" },
     description: {
       en: "Turn your most precious family, travel, and wedding memories into a custom lay-flat hardcover photobook.",
